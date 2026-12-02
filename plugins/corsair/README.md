@@ -2,11 +2,12 @@
 
 Use [Corsair](https://corsair.dev) from your agent: search across the apps you've connected, act in them, hand them files, keep memories and notes, work through your list of what needs doing, and set up automations that run on app events or a schedule.
 
-The plugin adds the Corsair MCP server, `https://mcp.corsair.dev/mcp`, and six skills:
+The plugin adds the Corsair MCP server, `https://mcp.corsair.dev/mcp`, and seven skills:
 
 | Skill | Covers |
 | --- | --- |
 | `corsair-items` | The user's list of what needs doing: reading it, adding to it, and claiming an item, working it and reporting back with a pull request or a note |
+| `corsair-repo` | The user's Corsair repo: reading its rules first, editing with the repo shell, checking and committing, and where notes, people, memories, inbox asks, skills and files go |
 | `corsair-connect-apps` | Finding an app, handing over its sign-in link or pointing to the Connect button on Corsair's card, and confirming the connection |
 | `corsair-files` | Getting a file into Corsair's Files from a chat, a URL or the user's machine, handing it to an app by its id, and reading, editing and saving files |
 | `corsair-data` | When to search synced data, read an app live, make a change or wait on a long job; what apps on Corsair's account cost; when to send Corsair feedback |

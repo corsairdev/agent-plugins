@@ -3,7 +3,7 @@
   "name": "dev.corsair/mcp",
   "title": "Corsair",
   "description": "One MCP URL for Gmail, Slack, GitHub, Notion and 700+ more apps, with your rules on every change.",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "websiteUrl": "https://corsair.dev",
   "repository": {
     "url": "https://github.com/corsairdev/corsair",

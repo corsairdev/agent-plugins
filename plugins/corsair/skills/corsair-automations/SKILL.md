@@ -15,10 +15,12 @@ Saving one is half the job. The other half is confirming it fires and works, bec
 
 ## Automations in the repo
 
-1. With `repo`, read `AGENTS.md` at the top of the repo, then `<space>/automations/skill.md`. `<space>` is the folder for this link, such as `work/`. The skill.md gives the files an automation needs and the fields its `SKILL.md` takes.
+1. With `repo` (see corsair-repo for the shell), read `AGENTS.md` at the top of the repo, then `<space>/automations/skill.md`. `<space>` is the folder for this link, such as `work/`. The skill.md gives the files an automation needs and the fields its `SKILL.md` takes.
 2. Write `<space>/automations/<name>/SKILL.md`: what should happen, in plain words, and when. Add `wake.ts` beside it when the trigger or the steps need code.
 3. Save it with `corsair commit` through `repo`. If the commit reports problems, fix the files and commit again.
 4. Run it once with `corsair run <space>/<name>` and read the output. Tell the user what it did, and when it will run next.
+
+To see how they're doing later, `corsair automations` lists every automation with how it wakes, its next and last run, and any error.
 
 Every app the automation uses has to be connected in this space (see the corsair-connect-apps skill). Don't tell the user it works until a run has succeeded.
 
