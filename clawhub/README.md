@@ -37,6 +37,6 @@ The same plugin installs in Claude Code, Codex, Cursor, Gemini CLI and Hermes Ag
 - `claim_item` and `report_result` record which agent is working an item and how it went, on your own list of items in your Corsair account.
 - The plugin itself is a manifest, an MCP connection and Markdown skills. It runs no local code or background process, reads no credential files, and sends no telemetry or usage data of its own. OpenClaw holds the sign-in token.
 
-Questions or problems: email [primary@corsair.dev](mailto:primary@corsair.dev).
+Questions or problems: email [primary@corsair.dev](mailto:primary@corsair.dev). The [Corsair MCP docs](https://docs.corsair.dev/cloud/mcp) cover connecting apps, permission modes and credits.
 
 [Privacy policy](https://corsair.dev/privacy-policy) · [Terms](https://corsair.dev/terms-of-service)
