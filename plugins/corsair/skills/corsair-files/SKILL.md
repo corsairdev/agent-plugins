@@ -9,6 +9,8 @@ Every Corsair link has Files, Corsair's own place for the user's files, up to 25
 
 Never paste a file's bytes or base64 into a script or a tool argument.
 
+When this connection offers the `repo` tool, the user's own documents, notes and drafts go in their repo, as the Corsair server's instructions describe. Files then keeps what apps return and what an app needs a file id for.
+
 ## Get the file in
 
 `upload_file` adds a file and returns its id. Pass one of these:

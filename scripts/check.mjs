@@ -108,18 +108,27 @@ for (const { name } of entries.claude) {
   }
 }
 
-// The Corsair MCP URL and version are written in four formats that can't share a file.
+// The Corsair MCP URL and version are written in five formats that can't share a file.
+// Antigravity reads only its own manifest (.antigravity-plugin/plugin.json, which
+// wins over plugin.json) and mcp_config.json, where the server is named gateway.
 const corsair = json("plugins/corsair/plugin.json");
 const urls = {
   "plugins/corsair/mcp.json": json("plugins/corsair/mcp.json")?.mcpServers?.corsair?.url,
   "plugins/corsair/.claude-plugin/plugin.json": json("plugins/corsair/.claude-plugin/plugin.json")?.mcpServers?.corsair?.url,
   "gemini-extension.json": json("gemini-extension.json")?.mcpServers?.corsair?.httpUrl,
   "plugins/corsair/server.json": json("plugins/corsair/server.json")?.remotes?.[0]?.url,
+  "plugins/corsair/mcp_config.json": json("plugins/corsair/mcp_config.json")?.mcpServers?.gateway?.serverUrl,
 };
 if (new Set(Object.values(urls)).size !== 1) fail(`Corsair MCP URL differs: ${JSON.stringify(urls)}`);
-for (const rel of ["gemini-extension.json", "plugins/corsair/server.json"]) {
+for (const rel of ["gemini-extension.json", "plugins/corsair/server.json", "plugins/corsair/.antigravity-plugin/plugin.json"]) {
   const v = json(rel)?.version;
   if (corsair && v !== corsair.version) fail(`${rel}: version ${v}, plugin is ${corsair.version}`);
+}
+
+const antigravity = json("plugins/corsair/.antigravity-plugin/plugin.json");
+if (antigravity && antigravity.name !== "corsair") fail(`plugins/corsair/.antigravity-plugin/plugin.json: name is ${antigravity.name}`);
+if (antigravity && !(antigravity.logo && existsSync(join(ROOT, "plugins/corsair", antigravity.logo)))) {
+  fail(`plugins/corsair/.antigravity-plugin/plugin.json: logo ${antigravity.logo} does not exist`);
 }
 
 // The synced SDK skill names where it came from.
