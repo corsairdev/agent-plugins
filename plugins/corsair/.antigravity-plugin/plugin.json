@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "corsair",
+  "displayName": "Corsair",
+  "version": "0.1.12",
+  "description": "Use Gmail, Slack, GitHub, Notion and 700+ other apps from Antigravity: search across them, make changes in them, and set up automations.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Which apps do I have connected to Corsair?",
+    "Find the Slack messages and GitHub issues about our next release.",
+    "Summarize my unread Gmail from today."
+  ],
+  "author": {
+    "name": "Corsair",
+    "email": "primary@corsair.dev",
+    "url": "https://corsair.dev"
+  },
+  "homepage": "https://corsair.dev",
+  "repository": "https://github.com/corsairdev/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["corsair", "mcp", "integrations", "automation", "gmail", "slack", "github", "notion"]
+}

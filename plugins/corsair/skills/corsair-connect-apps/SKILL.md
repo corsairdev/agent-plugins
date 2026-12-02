@@ -5,11 +5,13 @@ description: Use when the user wants to use an app through Corsair that isn't co
 
 # Connect an app through Corsair
 
-Corsair's own PM and CRM are ready on every link and need no sign-in (see the corsair-workspace skill). Corsair can also reach the user's other apps (Gmail, Slack, GitHub, Linear and hundreds more); most of those need the user to sign in first. Your part is to find the app, get the sign-in link, hand it over, and confirm it worked. You never sign in on the user's behalf.
+Corsair's own Files is ready on every link and needs no sign-in. Corsair also reaches the user's other apps (Gmail, Slack, GitHub, Linear and hundreds more); most of those need the user to sign in first. Your part is to find the app, get the sign-in link, hand it over, and confirm it worked. You never sign in on the user's behalf.
+
+The JSON below shows each tool's own arguments. When the Corsair server asks you to pass `chat_id` or `turn` on every call, add them as well.
 
 ## Steps
 
-1. **See what's connected.** Call `list_integrations` with no arguments. Each app is in one of four states, given in words and in the result's fields:
+1. **See what's connected.** Call `list_integrations` without a filter. Each app is in one of four states, given in words and in the result's fields:
    - "connected and ready to use" (`connected: true`): use it. `account` names who it's signed in as, when the app says.
    - "set up, but nobody has signed in yet" (`on_instance: true`, `connected: false`): go to step 3.
    - "can be connected from here" (`available_to_add: true`): go to step 3.

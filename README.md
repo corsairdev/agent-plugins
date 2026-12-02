@@ -1,10 +1,10 @@
 # Corsair agent plugins
 
-Plugins that install [Corsair](https://corsair.dev) into AI clients. One tree serves Claude Code, Cursor, Codex, VS Code, GitHub Copilot, Grok Bot, Hermes Agent, OpenClaw, Gemini CLI and `npx skills`.
+Plugins that install [Corsair](https://corsair.dev) into AI clients. One tree serves Claude Code, Cursor, Codex, VS Code, GitHub Copilot, Grok Bot, Hermes Agent, OpenClaw, Google Antigravity, Gemini CLI and `npx skills`.
 
 | Plugin | For | Contains |
 | --- | --- | --- |
-| [`corsair`](plugins/corsair) | People working in Corsair's PM and CRM, or their connected apps, from an agent | The Corsair MCP server and eight skills for using it |
+| [`corsair`](plugins/corsair) | People using their connected apps, files and memories from an agent | The Corsair MCP server and six skills for using it |
 | [`corsair-sdk`](plugins/corsair-sdk) | Developers adding the Corsair SDK to an app | The `corsair` setup skill and the Corsair docs MCP server |
 
 ## Install
@@ -25,6 +25,9 @@ hermes plugins enable corsair
 # OpenClaw (then sign in from Settings > Plugins > corsair > Sign in)
 openclaw plugins install clawhub:@corsairdev/corsair
 openclaw plugins enable corsair
+
+# Google Antigravity (then sign in: see plugins/corsair/README.md#google-antigravity)
+agy plugin install https://github.com/corsairdev/agent-plugins/tree/main/plugins/corsair
 
 # Gemini CLI (installs the Corsair MCP server)
 gemini extensions install https://github.com/corsairdev/agent-plugins
@@ -51,7 +54,9 @@ plugins/<name>/
                                     (extensions.com.openai holds the Codex and ChatGPT listing copy;
                                     extensions.com.nousresearch.hermes marks the corsair server trust: untrusted)
   .claude-plugin/plugin.json        Claude Code manifest, pointing mcpServers at ./mcp.json
-  mcp.json                          the plugin's MCP server, read by every client above
+  mcp.json                          the plugin's MCP server, read by every client above but Antigravity
+  .antigravity-plugin/plugin.json   Antigravity manifest (corsair only); Antigravity reads it instead of plugin.json
+  mcp_config.json                   the same MCP server for Antigravity, named gateway (shows as corsair_gateway)
   skills/<skill>/SKILL.md           Agent Skills, read by every client above
   assets/icon.png                   512×512 (the directory takes 512–2048 px)
 plugins/corsair/server.json         MCP Registry entry, dev.corsair/mcp
@@ -62,7 +67,7 @@ sync/corsair-skill.json             which corsairdev/corsair commit the corsair 
 
 Keep every path inside its plugin folder. Claude Code rejects `..` paths, and Agent Plugins clients skip symlinks that leave the plugin.
 
-The Corsair MCP URL can't be shared through one file, so it's written in `plugins/corsair/mcp.json`, `plugins/corsair/server.json` and `gemini-extension.json`. `scripts/check.mjs` fails if they differ.
+The Corsair MCP URL can't be shared through one file, so it's written in `plugins/corsair/mcp.json`, `plugins/corsair/.claude-plugin/plugin.json`, `plugins/corsair/mcp_config.json`, `plugins/corsair/server.json` and `gemini-extension.json`. `scripts/check.mjs` fails if they differ.
 
 ## The corsair skill comes from corsairdev/corsair
 
