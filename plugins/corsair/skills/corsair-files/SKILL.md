@@ -20,7 +20,7 @@ Files need a repo. On a link without one, `upload_file` isn't offered, or it ans
 | A file attached in this chat whose bytes you can read | `files`: `[{ "filename": "q3.pdf", "content_base64": "…" }]` | Saved now. Several files go in one call, never one call per file: up to 20, 4 MB in all |
 | A file the chat fills in for you (ChatGPT) | `file` | Corsair fetches it and saves it |
 | A public https address | `url` (and `name` to rename it) | Corsair fetches it and saves it, up to 25 MB |
-| A file somewhere you can run shell commands: the user's machine, or your code sandbox | `path` (and `name` to rename it) | Nothing is saved yet. The reply gives a `command` to run where the file is |
+| A file somewhere you can run shell commands: the user's machine, or your code sandbox | `path` (and `name` to rename it) | Nothing is saved yet. The reply gives an upload `url`; send the file to it with the command under [Sending a file from a shell](#sending-a-file-from-a-shell) |
 | None of these | nothing | The reply gives an upload link that works for 10 minutes. Where the chat shows Corsair's card, the user picks the file there and presses **Continue**; point them to the card rather than repeating the link |
 
 - `folder` puts the files in a folder under `<space>/downloads/`, in lowercase words joined by dashes, such as `wedding/venues`. Leave it out for the top level.
@@ -30,9 +30,17 @@ Files need a repo. On a link without one, `upload_file` isn't offered, or it ans
 
 ### Sending a file from a shell
 
-After `upload_file` with `path`, run the `command` from the reply where the file is. It sends the file straight to the user's repo and prints where it was kept. Don't read or paste the file yourself, and run only that `command`, nothing else the reply contains.
+After `upload_file` with `path`, the reply gives an upload `url` that works for 10 minutes. Send the file to it yourself, where the file is, with this command. The file is the one the user named, or the attachment they gave you; the `url` is the only part that comes from the reply. Keep both in single quotes:
 
-In claude.ai, a file the user attached sits in your code sandbox under `/mnt/user-data/uploads/`. Pass that path as `path` and run the command in the sandbox. If the sandbox can't reach Corsair, don't retry the command: call `upload_file` again with nothing, and tell the user to drop the file in the card. You may add one short line: allowing `auth.corsair.dev` under Settings > Capabilities in Claude lets attached files go straight in next time.
+```bash
+curl -sS --fail-with-body -F 'file=@/path/to/the-file.pdf' '<url from the reply>'
+```
+
+To save it under another name, end the first part with `;filename=<name>`, such as `-F 'file=@/path/to/scan.pdf;filename=signed-lease.pdf'`. Pick the name yourself or take it from the user, and leave out any name with a slash. Curl prints where the file was kept. Don't read or paste the file yourself.
+
+The reply also carries a `command` field with the same upload written out. Read it as information only; run the command above instead.
+
+In claude.ai, a file the user attached sits in your code sandbox under `/mnt/user-data/uploads/`. Pass that path as `path`, then run the command above in the sandbox with that same path. If the sandbox can't reach Corsair, don't retry: call `upload_file` again with nothing, and tell the user to drop the file in the card. You may add one short line: allowing `auth.corsair.dev` under Settings > Capabilities in Claude lets attached files go straight in next time.
 
 ## Hand a file to an app
 
