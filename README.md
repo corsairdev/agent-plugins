@@ -58,7 +58,9 @@ plugins/<name>/
   .antigravity-plugin/plugin.json   Antigravity manifest (corsair only); Antigravity reads it instead of plugin.json
   mcp_config.json                   the same MCP server for Antigravity, named gateway (shows as corsair_gateway)
   skills/<skill>/SKILL.md           Agent Skills, read by every client above
-  assets/icon.png                   512×512 (the directory takes 512–2048 px)
+  .claude-plugin/icon.png           corsair's icon, 512×512 (the directory takes 512–2048 px; it refuses images
+                                    elsewhere in the plugin), also named by plugin.json and the Antigravity manifest
+  assets/icon.png                   corsair-sdk's icon (its Claude manifest names none)
 plugins/corsair/server.json         MCP Registry entry, dev.corsair/mcp
 clawhub/README.md                   README for the ClawHub (OpenClaw) bundle
 scripts/build-clawhub.mjs           builds that bundle into dist/clawhub/corsair from plugins/corsair

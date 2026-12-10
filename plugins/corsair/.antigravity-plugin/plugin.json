@@ -2,9 +2,9 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "corsair",
   "displayName": "Corsair",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Use Gmail, Slack, GitHub, Notion and 1,000+ other apps from Antigravity: search across them, make changes in them, and set up automations.",
-  "logo": "assets/icon.png",
+  "logo": ".claude-plugin/icon.png",
   "suggestedPrompts": [
     "Which apps do I have connected to Corsair?",
     "Find the Slack messages and GitHub issues about our next release.",
