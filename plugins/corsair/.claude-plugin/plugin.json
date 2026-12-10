@@ -1,8 +1,8 @@
 {
   "name": "corsair",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "displayName": "Corsair",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "description": "Use your connected apps from your agent through Corsair: search across them, act in them, hand them files, keep memories and notes, work through what needs doing, and set up automations.",
   "author": {
     "name": "Corsair",
