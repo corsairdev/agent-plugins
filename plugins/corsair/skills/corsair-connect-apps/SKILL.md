@@ -40,7 +40,7 @@ The card keeps itself up to date, so you don't have to:
 - While the user signs in, it shows **Open again** in case they closed the sign-in tab.
 - When they finish, it shows **Connected** and a **Continue** button that messages you to carry on. Some chats put that message in the user's box for them to send.
 - If the link runs out first, it shows **Link expired** and a **New link** button that gets a fresh one. Don't call `get_connect_link` again for that.
-- An app Corsair provides directly shows **Ready**.
+- An app with nothing to sign in to shows **Ready**.
 
 ## Rules for the link
 
@@ -52,7 +52,7 @@ The card keeps itself up to date, so you don't have to:
 
 ## When it comes back ready
 
-A few apps that Corsair provides directly come back with `connected: true` and no link. There is nothing to sign in to. Use the app right away. Corsair calls them with its own account and bills each call to the organization's Corsair credits; `list_integrations` gives the balance under `corsair` (`credits_left`, `spent_this_month`), and `list_operations` gives each action's price.
+Some apps come back with `connected: true` and no link. There is nothing to sign in to. Use the app right away.
 
 ## When there's no link
 

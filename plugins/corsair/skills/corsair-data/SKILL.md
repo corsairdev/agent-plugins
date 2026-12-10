@@ -1,6 +1,6 @@
 ---
 name: corsair-data
-description: Use when answering a question from the user's connected apps or Corsair repo (find a message, summarize recent emails, check a calendar, look up an issue, a deal, a note or a file, count or rank records) or doing something in an app right now (send, create, update, delete). Explains search (and its `script` for live reads), list_operations, run_script, get_job, accounts, what apps on Corsair's account cost, the lines a reply can end with, and when to send submit_feedback.
+description: Use when answering a question from the user's connected apps or Corsair repo (find a message, summarize recent emails, check a calendar, look up an issue, a deal, a note or a file, count or rank records) or doing something in an app right now (send, create, update, delete). Explains search (and its `script` for live reads), list_operations, run_script, get_job, accounts, the lines a reply can end with, and when to send submit_feedback.
 ---
 
 # Read and act on connected apps
@@ -62,7 +62,7 @@ return await corsair.slack.api.messages.post({ channel: ships.id, text: 'Deploy 
   - "is not connected": connect the app (see corsair-connect-apps), then run it again.
   - "Approval required", "requires user approval", "was denied", "timed out waiting for approval" or "is blocked by permission mode": see corsair-approvals.
   - A rejected argument: look the action up again with `list_operations` and fix the call.
-  - Credits ran out, a spend limit is used up, or "isn't offered on Corsair's own account": see "Apps on Corsair's account" below.
+  - Credits ran out, a spend limit is used up, or the action isn't offered: the call didn't run. Tell the user what the reply says and don't retry. Don't send them a link to buy credits yourself.
 - A script that fails partway already made the changes before the failing line. Rerun only the part that didn't happen.
 - A reply that says the fault is on Corsair's side: tell the user and stop. Retrying or reconnecting won't help. See "Telling Corsair about a problem".
 
@@ -75,17 +75,6 @@ Some actions start work that outlasts one call: a site crawl, an async document 
 - Pass the handle exactly as given; don't build one yourself.
 - The reply also names `read`, the action that reads the job, and `cancel` where the app can stop it. They describe calls, not code to run as given. Stop a job only when the user asks.
 - In a chat that shows Corsair's cards, `get_job` shows a job card that keeps checking until the job ends and offers **Continue**. Tell the user they can watch it there, and stop: another `get_job` only adds a second card.
-
-This works whether the app uses the user's own account or Corsair's.
-
-## Apps on Corsair's account
-
-Some apps run on Corsair's own account and bill each call to the organization's Corsair credits; nothing to sign in to (`uses_credits` in `list_integrations`). For these:
-
-- `list_operations` gives each action's price. An action tagged "not offered on Corsair's key" won't run there.
-- `list_integrations` gives the balance under `corsair`: `credits_left`, `free_credits`, `paid_credits`, when the free ones come back (`free_credits_reset_on`) and `spent_this_month`.
-- A call that fails at the app is refunded.
-- When credits run out or a spend limit is reached, the call doesn't run and nothing is charged. Tell the user what the reply says, and don't retry. Don't send them a link to buy credits yourself.
 
 ## Lines a reply can end with
 
