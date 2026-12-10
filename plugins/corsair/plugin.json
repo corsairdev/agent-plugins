@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "corsair",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Use your connected apps from your agent through Corsair: search across them, act in them, hand them files, keep memories and notes, work through what needs doing, and set up automations.",
   "author": {
     "name": "Corsair",
