@@ -30,7 +30,8 @@ What the reply holds:
 
 - A hit's `answer` and `links` usually answer without opening it.
 - The reply says what it covered and what it couldn't. When nothing matched, it says so (`answerable: false`). Near misses and hits marked possible are leads, not answers: don't present them as the answer.
-- When `coverage.answer.complete` is false, records may be missing and `gaps` says why; check those before you answer. Trust `coverage.answer.verdict` when it says complete. Go live only when it says partial, or the question needs something newer than its `asOf`.
+- When `coverage.answer.complete` is false, records may be missing and `gaps` says why; check those before you answer.
+- Search reads a copy that can lag the app, so treat a hit as a lead and read the app live (below) on any doubt: the verdict isn't complete; the question is about current state or the newest item (open, failing, merged, latest, today, who replied); you'll state an exact count, time or detail as fact; or a hit is older than the question needs. Say whether you answered from the copy or the live read. Answer from the copy alone only when its verdict is complete and nothing asked could have changed since its `asOf`.
 - `ids` (up to 20) opens records in full. With one id, `page` reads the next page of a long record.
 - `follow` walks from one hit (`{ id: <the hit's open.id>, go: <a word from its go list> }`) to the records around it: `older`, `newer`, `around`, `thread`, `author`, `assignee`, `related` or `with`. `n` is how many (default 5, up to 20). A reply with more names the next call in `more`; pass it back as given.
 
