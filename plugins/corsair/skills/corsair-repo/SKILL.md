@@ -7,7 +7,7 @@ description: Use when the person wants to save, find or change something kept in
 
 Some Corsair links come with a repo: a GitHub repository Corsair keeps for the person, where everything is a file, mostly markdown with frontmatter. Their notes, people and companies, deals, issues, memories, inbox, uploaded files, skills and automations live there, with one folder per space (named after the link, such as `work/` or `personal/`). Corsair checks every commit against rules the folders define and refuses one that breaks them.
 
-If this connection has no `repo` tool, the link has no repo, and memories, to-dos, files and automations aren't available either. When the person asks for something that needs one, tell them they can create it by connecting GitHub on their link's Home at hub.corsair.dev/me.
+If this connection has no `repo` tool, the link has no repo, and memories, to-dos, files and automations aren't available either. When the person asks for something that needs one, tell them plainly that their Corsair account doesn't have it on this link. Only if their Corsair home (hub.corsair.dev/me) shows a step to connect a GitHub repo can they add one there; don't send them looking for one otherwise, and don't promise it.
 
 ## Find before you open
 

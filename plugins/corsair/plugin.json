@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "corsair",
-  "version": "0.1.18",
-  "description": "Use your connected apps from your agent through Corsair: search across them, act in them, hand them files, keep memories and notes, work through what needs doing, and set up automations.",
+  "version": "0.1.19",
+  "description": "Use your connected apps from your agent through Corsair: search across them, act in them under your approval rules, and connect new ones.",
   "author": {
     "name": "Corsair",
     "email": "primary@corsair.dev",
@@ -14,7 +14,7 @@
   "keywords": [
     "corsair",
     "integrations",
-    "automation",
+    "search",
     "mcp"
   ],
   "extensions": {
@@ -22,7 +22,7 @@
       "onboardingSkill": "./skills/corsair-connect-apps/SKILL.md",
       "interface": {
         "displayName": "Corsair",
-        "shortDescription": "Use your connected apps and automate across them",
+        "shortDescription": "Search and act across your connected apps",
         "developerName": "Corsair",
         "category": "Productivity",
         "capabilities": [
@@ -36,7 +36,7 @@
         "logo": "./.claude-plugin/icon.png",
         "defaultPrompt": [
           "Which apps do I have connected?",
-          "When a Linear issue is marked Done, post it in #ships on Slack."
+          "Post a list of my open Linear issues in #standup on Slack."
         ]
       }
     },

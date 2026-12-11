@@ -9,7 +9,7 @@ Corsair keeps files in the user's Corsair repo, under `<space>/downloads/`, wher
 
 A script can't carry a file: its arguments are JSON and it has no network. So a file goes into the repo first, and a script passes its repo path wherever an app takes a file URL or a file. Never put a file's bytes or base64 in a script.
 
-Files need a repo. On a link without one, `upload_file` isn't offered, or it answers that a repo has to be connected first. Tell the user they can connect GitHub on their link at hub.corsair.dev/me.
+Files need a repo. On a link without one, `upload_file` isn't offered, or it answers that a repo has to be connected first. Then Corsair can't keep the file: tell the user that plainly, as corsair-repo describes.
 
 ## Get a file in
 

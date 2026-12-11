@@ -11,7 +11,7 @@
     {
       "name": "corsair",
       "source": "./plugins/corsair",
-      "description": "Use your connected apps from your agent through Corsair: search across them, act in them, hand them files, keep memories and notes, work through what needs doing, and set up automations.",
+      "description": "Use your connected apps from your agent through Corsair: search across them, act in them under your approval rules, and connect new ones.",
       "logo": "https://corsair.dev/corsair-logo.png",
       "category": "productivity"
     },
