@@ -7,7 +7,7 @@ description: Use when the user wants something to happen automatically through C
 
 An automation is a folder in the user's Corsair repo: `<space>/automations/<name>/`, where `<space>` is the folder for this link (such as `work/`). It runs with that space's connected accounts. You work on it with the `repo` tool (see corsair-repo for the shell).
 
-If this connection has no `repo` tool, it can't set up automations. Tell the user they can connect GitHub on their link at hub.corsair.dev/me, and don't do the automation's work yourself with `run_script` instead.
+If this connection has no `repo` tool, it can't set up automations. Tell the user that plainly, as corsair-repo describes, and don't do the automation's work yourself with `run_script` instead.
 
 Saving one is half the job. The other half is confirming it runs and works, because an automation can commit cleanly and still fail on its first real event.
 
