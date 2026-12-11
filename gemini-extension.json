@@ -1,6 +1,6 @@
 {
   "name": "corsair",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "description": "Use your connected apps from your agent: search across them, read and act on them, and connect new ones.",
   "mcpServers": {
     "corsair": {
