@@ -5,7 +5,7 @@ description: Use when the user wants to use an app through Corsair that isn't co
 
 # Connect an app through Corsair
 
-Corsair reaches the user's apps (Gmail, Slack, GitHub, Linear and a thousand more); most of them need the user to sign in first. Your part is to find the app, get the sign-in link, hand it over, and confirm it worked. You never sign in on the user's behalf.
+Corsair reaches the user's apps (Gmail, Slack, GitHub, Linear and 1,000+ more); most of them need the user to sign in first. Your part is to find the app, get the sign-in link, hand it over, and confirm it worked. You never sign in on the user's behalf.
 
 The JSON below shows each tool's own arguments. When the Corsair server asks you to pass `chat_id` or `turn` on every call, add them as well.
 
