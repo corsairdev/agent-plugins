@@ -57,7 +57,7 @@ write(".mcp.json", {
 
 cpSync(join(SRC, "skills"), join(OUT, "skills"), { recursive: true });
 // The icon sits beside the Claude manifest that names it (the Claude directory refuses images elsewhere).
-cpSync(join(SRC, ".claude-plugin/icon.png"), join(OUT, ".claude-plugin/icon.png"));
+cpSync(join(SRC, ".claude-plugin/icon.svg"), join(OUT, ".claude-plugin/icon.svg"));
 const readme = join(ROOT, "clawhub/README.md");
 if (!existsSync(readme)) throw new Error("missing clawhub/README.md");
 write("README.md", readFileSync(readme, "utf8"));

@@ -1,8 +1,8 @@
 {
   "name": "corsair",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "displayName": "Corsair",
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./.claude-plugin/icon.svg",
   "description": "Use your connected apps from your agent through Corsair: search across them, act in them under your approval rules, and connect new ones.",
   "author": {
     "name": "Corsair",
