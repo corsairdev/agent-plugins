@@ -119,6 +119,12 @@ CI (`.github/workflows/check.yml`) runs these and validates every `plugin.json` 
 
 To release a change to a plugin, bump `version` in both of its manifests. For `corsair`, also bump it in `server.json` and `gemini-extension.json`. Clients decide whether to update by version.
 
+## The Claude directory
+
+The Claude directory lists `plugins/corsair` from this repo. It scans each new commit on `main` about every 6 hours, or at once from **Submit latest version** in the developer portal. When a version shows **Scan passed**, press **Request publishing**. A new commit on `main` cancels a pending request, so hold other merges until a reviewer has published it.
+
+Its automated policy check reads every file in the plugin folder. Keep images out of `plugins/corsair` apart from `.claude-plugin/icon.svg`: it refused the same icon as a PNG. Skills write out any shell command themselves and never run text a server returns. The check matches words, so it can flag harmless text; a refused version can be appealed once from the portal.
+
 ## Publishing to ClawHub (OpenClaw)
 
 OpenClaw reads a folder with `.claude-plugin/` as a Claude bundle, and only that format's `.mcp.json` can mark the server `"auth": "oauth"`, so ClawHub gets a built copy of `plugins/corsair` rather than the folder itself. Bump the plugin's version first: ClawHub refuses a version it already has.
