@@ -1,6 +1,6 @@
 # Corsair SDK
 
-Set up the [Corsair](https://corsair.dev) SDK in a TypeScript app. Your users connect GitHub, Slack, Gmail and hundreds of other services, and Corsair handles OAuth, webhooks and agent access.
+Set up the [Corsair](https://corsair.dev) SDK in a TypeScript app. Your users connect GitHub, Slack, Gmail and 1,000+ other services, and Corsair handles OAuth, webhooks and agent access.
 
 The plugin adds:
 

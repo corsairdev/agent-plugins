@@ -1,6 +1,6 @@
 # Corsair for OpenClaw
 
-Use [Corsair](https://corsair.dev) from OpenClaw: search across the apps you've connected (Gmail, Slack, Linear, GitHub, Notion and a thousand more), act in them, and connect new ones. On a link with a Corsair repo, it can also hand apps files, keep memories, notes and to-dos in the repo, and set up automations that run on app events or a schedule.
+Use [Corsair](https://corsair.dev) from OpenClaw: search across the apps you've connected (Gmail, Slack, Linear, GitHub, Notion and 1,000+ more), act in them, and connect new ones. On a link with a Corsair repo, it can also hand apps files, keep memories, notes and to-dos in the repo, and set up automations that run on app events or a schedule.
 
 The plugin adds Corsair's hosted MCP server, `https://mcp.corsair.dev/mcp`, and seven skills:
 
