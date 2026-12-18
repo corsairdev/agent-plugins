@@ -26,7 +26,7 @@ hermes plugins enable corsair
 openclaw plugins install clawhub:@corsairdev/corsair
 openclaw plugins enable corsair
 
-# Google Antigravity (then sign in: see plugins/corsair/README.md#google-antigravity)
+# Google Antigravity (then sign in: see "Google Antigravity" below)
 agy plugin install https://github.com/corsairdev/agent-plugins/tree/main/plugins/corsair
 
 # Gemini CLI (installs the Corsair MCP server)
@@ -37,6 +37,12 @@ npx skills add corsairdev/agent-plugins
 ```
 
 Cursor installs from the [Cursor Marketplace](https://cursor.com/marketplace) once the plugins are listed.
+
+### Google Antigravity
+
+To sign in from the CLI, open `/mcp`, select `corsair_gateway` and choose **Authenticate**. In the Antigravity app, open **Customizations**, then **Installed**. Corsair asks you to allow Google Antigravity and to pick the link it uses. Antigravity then shows a code: paste it into the CLI. `/mcp` lists `corsair_gateway` as signed in, with its tools.
+
+The skills load as `/corsair-data`, `/corsair-connect-apps` and so on. Antigravity asks before each Corsair tool call until you allow that tool.
 
 ## Support
 
@@ -105,6 +111,8 @@ To sync by hand from a local clone of corsairdev/corsair:
 ```bash
 node scripts/sync-corsair-skill.mjs --from ../corsair/skills/corsair --commit "$(git -C ../corsair rev-parse HEAD)"
 ```
+
+`plugins/corsair/README.md` is the page Hermes' marketplace shows for the plugin, so it holds the Hermes steps and no other app's. Put another app's steps in this file.
 
 ## Before you push
 

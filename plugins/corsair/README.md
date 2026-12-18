@@ -19,16 +19,7 @@ The plugin adds the Corsair MCP server, `https://mcp.corsair.dev/mcp`, and eight
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin marketplace add corsairdev/agent-plugins
-/plugin install corsair@corsair
-```
-
-Other clients: see the [repo README](https://github.com/corsairdev/agent-plugins#install).
-
-The first time your client connects, it asks you to sign in to Corsair and approve the connection.
+The steps for each app are in the [repo README](https://github.com/corsairdev/agent-plugins#install). The first time your app connects, it asks you to sign in to Corsair and approve the connection.
 
 ### Hermes Agent
 
@@ -58,16 +49,6 @@ hermes mcp login corsair
 Hermes stores and refreshes the sign-in. Cron jobs and the messaging gateway can't open a browser, so sign in before you use Corsair from them.
 
 The `corsair` server is marked `trust: untrusted`, so Hermes asks before each tool that changes something: `run_script` (sending, creating, updating or deleting in your apps), `repo`, `upload_file`, `memory`, `get_connect_link` and `submit_feedback`. Searching and reading (`list_integrations`, `list_operations`, `search`, `get_job`) run without asking. Hermes loads the skills as `corsair:<skill>`, for example `corsair:corsair-data`.
-
-### Google Antigravity
-
-```bash
-agy plugin install https://github.com/corsairdev/agent-plugins/tree/main/plugins/corsair
-```
-
-To sign in from the CLI, open `/mcp`, select `corsair_gateway` and choose **Authenticate**. In the Antigravity app, open **Customizations**, then **Installed**. Corsair asks you to allow Google Antigravity and to pick the link it uses. Antigravity then shows a code: paste it into the CLI. `/mcp` lists `corsair_gateway` as signed in, with its tools.
-
-The skills load as `/corsair-data`, `/corsair-connect-apps` and so on. Antigravity asks before each Corsair tool call until you allow that tool.
 
 ## What the plugin does on your machine and the network
 
