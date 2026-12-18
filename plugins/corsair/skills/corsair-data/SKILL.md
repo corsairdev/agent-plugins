@@ -1,6 +1,6 @@
 ---
 name: corsair-data
-description: Use when answering a question from the user's connected apps or Corsair repo (find a message, summarize recent emails, check a calendar, look up an issue, a deal, a note or a file, count or rank records) or doing something in an app right now (send, create, update, delete). Explains search (and its `script` for live reads), list_operations, run_script, get_job, accounts, the lines a reply can end with, and when to send submit_feedback.
+description: Use when answering a question from the user's connected apps (find a message, summarize recent emails, check a calendar, look up an issue, a deal or a file, count or rank records) or doing something in an app right now (send, create, update, delete). Explains search (and its `script` for live reads), list_operations, run_script, get_job, accounts, the lines a reply can end with, and when to send submit_feedback.
 ---
 
 # Read and act on connected apps
@@ -9,7 +9,7 @@ Two Corsair tools reach the user's data:
 
 | | `search` | `run_script` |
 | --- | --- | --- |
-| Reads | Data Corsair has synced from connected apps (mail, chat, issues, docs, calendars, files) and the user's Corsair repo (notes, memories, to-dos, uploads). With `script`, an app's live API | The app's live API |
+| Reads | Data Corsair has synced from connected apps (mail, chat, issues, docs, calendars, files). With `script`, an app's live API | The app's live API |
 | Writes | No. A `script` stops at the first write, before it runs | Yes: send, create, update, delete |
 | Best for | Any question about their data, the newest mail or issues too | Any change |
 
@@ -23,8 +23,7 @@ Call it once with the whole question in `query`: one self-contained line, not th
 - `keywords` adds other ways the thing is written: `["offer letter", "employment agreement"]`.
 - `sort: "recent"` for the newest first; the default ranks by relevance.
 - `after` and `before` (ISO times) keep to a period.
-- `apps` only when the user named where to look. `apps: ["shared"]` alone lists files other people shared with the user.
-- `paths` (globs such as `["notes/**"]`) searches only the repo.
+- `apps` only when the user named where to look.
 - For "how many" or "who did the most", pass `count_by` (`total`, `author`, `state`, `app`, `kind` or `assignee`). Never page through hits to count.
 
 What the reply holds:
@@ -60,7 +59,7 @@ return await corsair.slack.api.messages.post({ channel: ships.id, text: 'Deploy 
   - A read that names none asks each account, up to four, and returns `{ accounts: [{ account, as, result }] }`, where `as` is the name to pick that one by.
   - A change that names none goes out on the account marked as the default. With no default it's refused, and the reply lists the accounts. When the user hasn't said which, ask.
   - An account a teammate shared is `{ as: "shared:<name>" }`, as `list_integrations` gives it.
-- A file goes to an app by its `fileId` (or its repo path), never as pasted bytes. See corsair-files.
+- A file goes to an app by its `fileId`, never as pasted bytes. See corsair-files.
 - Return only what answers the question. Map large responses down to the fields you need.
 - Change something only when the user asked for that change. If they didn't say exactly what gets sent or changed, or it messages other people, deletes, or touches many records, say what you'll do and wait for a yes.
 - If a script fails, read the error:
@@ -86,7 +85,6 @@ Some actions start work that outlasts one call: a site crawl, an async document 
 - `Needs you:` lists what is waiting on the user, such as an app that needs signing in again or credits running low. Pass each line on with the fix it names, even when it's unrelated to the question.
 - `Board:` lists what teammates posted for the user on their team board. Read it before you go on, and tell the user when someone is asking them (see corsair-board).
 - `Setup bonus:` says what connecting apps earned them. Tell the user in one short line, once.
-- `You could:` is an offer. Make it once, in your own words, and act on it only if the user wants it.
 
 When a reply gives a `chat_id`, pass it as `chat_id` on every Corsair call in this conversation. When the server asks for `turn`, pass 3 to 6 words naming what the user asked that the call serves, the same for one ask and new for the next.
 
@@ -103,4 +101,4 @@ When a reply gives a `chat_id`, pass it as `chat_id` on every Corsair call in th
 
 ## Doing it later instead of now
 
-`run_script` does the work once, now. For something that should happen on an app event or a schedule, set up an automation (see corsair-automations).
+`run_script` does the work once, now. Corsair doesn't run work in the user's apps on a schedule or when something happens in an app. When they ask for that ("every Monday", "whenever an issue closes"), say so plainly, and offer to do it now. If your own client can schedule tasks, offer that. For a reminder to their team, the board can post later or on repeat (see corsair-board).

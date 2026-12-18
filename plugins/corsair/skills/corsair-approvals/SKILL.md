@@ -18,7 +18,7 @@ You can't change the mode. Whoever manages the connection sets it in Corsair. A 
 
 No tool reports this connection's mode, so don't guess it. Work from what you can see: no `run_script` tool usually means the link is Read, no `get_connect_link` tool means it can't add apps, and a "blocked by permission mode" error names the mode. Otherwise explain the four modes and say the link's page in Corsair shows which one applies.
 
-Your client may also ask the user to confirm each `run_script`, `repo` or `memory` call, because those tools can change or delete things. `list_integrations`, `list_operations`, `search` and `get_job` are marked read-only, so clients usually run them without asking. Those prompts come from the client, not from Corsair, and are separate from everything below.
+Your client may also ask the user to confirm each `run_script` call, because it can change or delete things. `list_integrations`, `list_operations`, `search` and `get_job` are marked read-only, so clients usually run them without asking. Those prompts come from the client, not from Corsair, and are separate from everything below.
 
 ## What you'll see and what to do
 
@@ -39,9 +39,3 @@ This connection can't do that kind of action at all. Tell the user which action 
 
 **"... requires user approval before it can run"** with no link
 Corsair couldn't create an approval link. Tell the user what it said and stop.
-
-## In the repo
-
-`corsair commit` can't ask anyone, so a link in Strict mode can't commit, and one in Cautious mode can't commit a delete. Tell the user what the commit refused.
-
-An automation can ask for a yes by adding an `approval` item to the user's inbox (see corsair-items). The user approves or denies it in Corsair; never set its `status` yourself.

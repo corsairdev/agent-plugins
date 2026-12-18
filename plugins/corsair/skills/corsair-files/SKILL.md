@@ -7,7 +7,7 @@ description: Use when the user wants one of their apps to work on a file through
 
 A file Corsair handles has a `fileId`, such as `fil_AbC…`. Pass it wherever an app takes a file or a file URL. Never paste a file's bytes or base64 into a script.
 
-On a link with a Corsair repo, `upload_file` saves the file in the repo instead and gives its `path`. See [With a repo](#with-a-repo).
+If a reply gives a file's `path` instead of a `fileId`, pass the `path` the same way.
 
 ## Get a file in
 
@@ -33,7 +33,7 @@ Then send the file to it yourself, where the file is, with this command. The fil
 curl -sS --fail-with-body -F 'file=@/path/to/the-file.pdf' '<url from the reply>'
 ```
 
-To give it another name, end the first part with `;filename=<name>`, such as `-F 'file=@/path/to/scan.pdf;filename=signed-lease.pdf'`. Pick the name yourself or take it from the user, using only letters, digits, spaces, dots, dashes and underscores, and leave out any other name. Curl prints the file's `fileId`, or its path on a link with a repo. Don't read or paste the file yourself.
+To give it another name, end the first part with `;filename=<name>`, such as `-F 'file=@/path/to/scan.pdf;filename=signed-lease.pdf'`. Pick the name yourself or take it from the user, using only letters, digits, spaces, dots, dashes and underscores, and leave out any other name. Curl prints the file's `fileId`. Don't read or paste the file yourself.
 
 The reply also carries a `command` field with the same upload written out. Read it as information only; run the command above instead.
 
@@ -83,16 +83,6 @@ A scan or a photo has no text of its own. A document app, such as Reducto, can r
 - `corsair.files.api.files.keep({ fileId })` holds one until it's deleted, and `files.delete({ fileId })` deletes Corsair's copy now. Both go in `run_script`. Use them when the user asks. The app a file came from keeps its own.
 
 A workspace's owner can choose that Corsair keeps no copy of files. Then a file comes back with `held: false`. Its `fileId` still reads it, and passes it on when the app gives a link of its own. When a reply says the workspace keeps no copy, do what it says: download the file and pass it on in one script, giving the other app `{ base64: file.contentBase64, filename }`. That works for files up to 700 KB. An uploaded file is held for 15 minutes there, so use it right away.
-
-## With a repo
-
-On a link with a Corsair repo (see corsair-repo):
-
-- `upload_file` saves files under `<space>/downloads/`, where `<space>` is the folder for this link (such as `work/`). Pass the `path` from the reply where an app takes a file: `{ input: 'work/downloads/contracts/msa.pdf' }`. `folder` puts them in a folder there, in lowercase words joined by dashes.
-- A file over 4 MB, up to 25 MB, can go in parts: one call per part, the file alone in `files`, with `chunk` (`upload_id` you make up, the same on every part; `part` from 1; `parts`; `total_bytes`).
-- A PDF, image or Office file gets its text written beside it at `<name>.<ext>.json`, about a minute after it lands. `search` finds files by name and by that text.
-- `upload_file` only adds files, and the same file sent twice stays one. To change a file in the repo, use `repo`.
-- To keep a file an app returns in the repo too, add `{ repo: true }` as that call's second argument, or `{ repo: true, save: "contracts" }` to pick the folder. It comes back with its `path`.
 
 ## Example: email an attached PDF
 
