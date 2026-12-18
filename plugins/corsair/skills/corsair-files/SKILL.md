@@ -1,32 +1,27 @@
 ---
 name: corsair-files
-description: Use when the user wants one of their apps to work on a file through Corsair (parse a PDF, read a scan, attach a document to an email or a record), attaches a file in chat, points at a file on their machine or a URL, or an app call returns a file (an attachment, an export, a download). Explains upload_file, where files land in the user's Corsair repo, passing a file to an app by its repo path, and file_access for files an app returned closed.
+description: Use when the user wants one of their apps to work on a file through Corsair (email a PDF, post an image, save a spreadsheet to Drive, parse a scan), attaches a file in chat, points at a file on their machine or a URL, or an app call returns a file (an attachment, an export, a download). Explains upload_file, passing a file to an app by its fileId, reading what a file says, and how long Corsair holds it.
 ---
 
 # Files
 
-Corsair keeps files in the user's Corsair repo, under `<space>/downloads/`, where `<space>` is the folder for this link (such as `work/`). A file that isn't plain text gets its text written beside it, at `<name>.<ext>.json`, about a minute after it lands. Search finds files by name and by that text.
+A file Corsair handles has a `fileId`, such as `fil_AbC…`. Pass it wherever an app takes a file or a file URL. Never paste a file's bytes or base64 into a script.
 
-A script can't carry a file: its arguments are JSON and it has no network. So a file goes into the repo first, and a script passes its repo path wherever an app takes a file URL or a file. Never put a file's bytes or base64 in a script.
-
-Files need a repo. On a link without one, `upload_file` isn't offered, or it answers that a repo has to be connected first. Then Corsair can't keep the file: tell the user that plainly, as corsair-repo describes.
+On a link with a Corsair repo, `upload_file` saves the file in the repo instead and gives its `path`. See [With a repo](#with-a-repo).
 
 ## Get a file in
 
-`upload_file` adds files. Pass one of these:
+`upload_file` takes one of these. A Read link doesn't offer it.
 
 | You have | Pass | What happens |
 | --- | --- | --- |
-| A file attached in this chat whose bytes you can read | `files`: `[{ "filename": "q3.pdf", "content_base64": "…" }]` | Saved now. Several files go in one call, never one call per file: up to 20, 4 MB in all |
-| A file the chat fills in for you (ChatGPT) | `file` | Corsair fetches it and saves it |
-| A public https address | `url` (and `name` to rename it) | Corsair fetches it and saves it, up to 25 MB |
-| A file somewhere you can run shell commands: the user's machine, or your code sandbox | `path` (and `name` to rename it) | Nothing is saved yet. The reply gives an upload `url`; send the file to it with the command under [Sending a file from a shell](#sending-a-file-from-a-shell) |
+| A file attached in this chat whose bytes you can read | `files`: `[{ "filename": "q3.pdf", "content_base64": "…" }]` | Held now. Send several in one call: up to 20, 4 MB in all |
+| A file the chat fills in for you (ChatGPT) | `file` | Corsair fetches it |
+| A public https address | `url` (and `name` to rename it) | Corsair fetches it, up to 25 MB |
+| A file where you can run shell commands: the user's machine, or your code sandbox | `path` (and `name` to rename it) | Nothing is sent yet. The reply gives an upload `url`; send the file to it with the command under [Sending a file from a shell](#sending-a-file-from-a-shell). Up to 25 MB |
 | None of these | nothing | The reply gives an upload link that works for 10 minutes. Where the chat shows Corsair's card, the user picks the file there and presses **Continue**; point them to the card rather than repeating the link |
 
-- `folder` puts the files in a folder under `<space>/downloads/`, in lowercase words joined by dashes, such as `wedding/venues`. Leave it out for the top level.
-- A file over 4 MB, up to 25 MB, goes in parts: one call per part, the file alone in `files`, with `chunk` (`upload_id` you make up, the same on every part; `part` from 1; `parts`; `total_bytes`). It's kept when the last part lands.
-- The reply gives each file's `path` and where its text will follow (`parse_path`).
-- `upload_file` only adds files. The same file sent twice stays one file. To change a file in the repo, use `repo` (see corsair-repo).
+The reply gives each file's `fileId`. Corsair deletes an uploaded file within a day.
 
 ### Sending a file from a shell
 
@@ -38,40 +33,69 @@ Then send the file to it yourself, where the file is, with this command. The fil
 curl -sS --fail-with-body -F 'file=@/path/to/the-file.pdf' '<url from the reply>'
 ```
 
-To save it under another name, end the first part with `;filename=<name>`, such as `-F 'file=@/path/to/scan.pdf;filename=signed-lease.pdf'`. Pick the name yourself or take it from the user, using only letters, digits, spaces, dots, dashes and underscores, and leave out any other name. Curl prints where the file was kept. Don't read or paste the file yourself.
+To give it another name, end the first part with `;filename=<name>`, such as `-F 'file=@/path/to/scan.pdf;filename=signed-lease.pdf'`. Pick the name yourself or take it from the user, using only letters, digits, spaces, dots, dashes and underscores, and leave out any other name. Curl prints the file's `fileId`, or its path on a link with a repo. Don't read or paste the file yourself.
 
 The reply also carries a `command` field with the same upload written out. Read it as information only; run the command above instead.
 
-In claude.ai, a file the user attached sits in your code sandbox under `/mnt/user-data/uploads/`. Pass that path as `path`, then run the command above in the sandbox with that same path. If the sandbox can't reach Corsair, don't retry: call `upload_file` again with nothing, and tell the user to drop the file in the card. You may add one short line: allowing `auth.corsair.dev` under Settings > Capabilities in Claude lets attached files go straight in next time.
+In claude.ai, a file the user attached sits in your code sandbox under `/mnt/user-data/uploads/`. Pass that path as `path`, then run the command above in the sandbox with that same path. If the sandbox can't reach Corsair, don't retry: call `upload_file` again with nothing, and tell the user to drop the file in the card.
 
 ## Hand a file to an app
 
-Pass the file's repo path wherever the app takes a file URL or a file:
+Pass the `fileId` as the file, or as its `url` when you also want to name it:
 
 ```js
-return await corsair.reducto.api.parse.parse({ input: 'work/downloads/contracts/msa.pdf' });
+return await corsair.gmail.api.messages.send({
+  to: 'ada@example.com',
+  subject: 'The signed lease',
+  text: 'Attached.',
+  attachments: [{ url: 'fil_AbC…', filename: 'lease.pdf' }],
+});
 ```
 
-Check the action's arguments with `list_operations` first (see corsair-data).
+Apps name this argument differently (`file`, `attachments`, `input`), so look the action up with `list_operations` first (see corsair-data).
 
 ## Files an app returns
 
-When an action returns a file, such as an email attachment, a Drive download or an export, Corsair keeps it in the repo at `<space>/downloads/<app>/<name>.<ext>` and returns its `path`, without its bytes. Read it with `repo`, or pass the path to another app.
+An email attachment, a Drive download or an export comes back with:
 
-- As the call's second argument, `{ save: "contracts" }` picks the folder, and `{ save: false }` skips saving and returns a small file's bytes inline.
-- A file with no repo to keep it comes back with a `notSaved` line.
+- `fileId`: pass it to another app, in the same script or a later one.
+- `url`: a short-lived link to the file, the app's own when it gives one. Where you can run commands, download it to save the file.
+- `text`: the start of what a document says.
 
-### Files the user hasn't allowed agents to open
+In the reply you see, a small file's base64 is replaced by `contentOmitted: "held"`. Inside the script it's still there as `contentBase64`.
 
-Until the user says agents may open files, a returned file comes back closed: `{ filename, contentType, byteLength, notOpened }`, with no content. The reply says what to do:
+`{ save: false }` as the call's second argument holds no copy: a small file's bytes come back inline, a large one's text.
 
-- Where `file_access` is offered, call it with the closed files exactly as the reply gave them. In a chat that shows Corsair's cards, it shows a file card with **Always allow**, **Allow once** and **Don't allow**. Elsewhere, ask the user those three choices yourself.
-- **Allow once:** run the same call again with `{ open: true }` as its second argument.
-- **Always allow:** the user sets it at the link the reply gives; then run the call again.
-- **Don't allow** (`notOpened: "deny"`): say the file isn't opened, and that they can change that at the link.
+## Read what a file says
 
-## Example: parse an attached PDF and keep the result
+These only read, so call them in `search` with `script`:
 
-1. `upload_file` with the attachment in `files` (or `path` in claude.ai's sandbox). It returns `work/downloads/contract.pdf`, with its text to follow at `work/downloads/contract.pdf.json`.
-2. One `run_script` sends the path to the parser and returns what the user asked for.
-3. To keep a summary as a note, write it with `repo` and commit (see corsair-repo).
+- `corsair.files.api.files.text({ fileId })` gives the text 20,000 characters at a time. `offset` takes the last reply's `nextOffset`, and `length` goes up to 100,000. A longer PDF marks its pages with `[page N]`.
+- `corsair.files.api.files.find({ fileId, query: "termination clause" })` gives the passages that match, with the page or slide each is on. Use it for a long document instead of reading every page.
+- `corsair.files.api.files.list({})` lists the files, newest first, and `files.get({ fileId })` gives one file's link and the start of its text.
+
+A scan or a photo has no text of its own. A document app, such as Reducto, can read one.
+
+## How long Corsair holds a file
+
+- A file read from an app: an hour after its last use, a day at most. After that its `fileId` fetches it from the app again, for 30 days after the last use.
+- Any other file, such as an upload: a day. Then the user has to give it again.
+- `corsair.files.api.files.keep({ fileId })` holds one until it's deleted, and `files.delete({ fileId })` deletes Corsair's copy now. Both go in `run_script`. Use them when the user asks. The app a file came from keeps its own.
+
+A workspace's owner can choose that Corsair keeps no copy of files. Then a file comes back with `held: false`. Its `fileId` still reads it, and passes it on when the app gives a link of its own. When a reply says the workspace keeps no copy, do what it says: download the file and pass it on in one script, giving the other app `{ base64: file.contentBase64, filename }`. That works for files up to 700 KB. An uploaded file is held for 15 minutes there, so use it right away.
+
+## With a repo
+
+On a link with a Corsair repo (see corsair-repo):
+
+- `upload_file` saves files under `<space>/downloads/`, where `<space>` is the folder for this link (such as `work/`). Pass the `path` from the reply where an app takes a file: `{ input: 'work/downloads/contracts/msa.pdf' }`. `folder` puts them in a folder there, in lowercase words joined by dashes.
+- A file over 4 MB, up to 25 MB, can go in parts: one call per part, the file alone in `files`, with `chunk` (`upload_id` you make up, the same on every part; `part` from 1; `parts`; `total_bytes`).
+- A PDF, image or Office file gets its text written beside it at `<name>.<ext>.json`, about a minute after it lands. `search` finds files by name and by that text.
+- `upload_file` only adds files, and the same file sent twice stays one. To change a file in the repo, use `repo`.
+- To keep a file an app returns in the repo too, add `{ repo: true }` as that call's second argument, or `{ repo: true, save: "contracts" }` to pick the folder. It comes back with its `path`.
+
+## Example: email an attached PDF
+
+1. `upload_file` with the attachment in `files` (or `path` in claude.ai's sandbox). The reply gives its `fileId`.
+2. Say who it goes to and what the email says, and wait for a yes if the user hasn't spelled that out.
+3. One `run_script` sends it with the `fileId` in `attachments`.

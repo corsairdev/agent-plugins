@@ -22,6 +22,7 @@ Call it once with the whole question in `query`: one self-contained line, not th
 - Search can't negate. Leave "not X" out of `query` and filter the results yourself.
 - `keywords` adds other ways the thing is written: `["offer letter", "employment agreement"]`.
 - `sort: "recent"` for the newest first; the default ranks by relevance.
+- `after` and `before` (ISO times) keep to a period.
 - `apps` only when the user named where to look. `apps: ["shared"]` alone lists files other people shared with the user.
 - `paths` (globs such as `["notes/**"]`) searches only the repo.
 - For "how many" or "who did the most", pass `count_by` (`total`, `author`, `state`, `app`, `kind` or `assignee`). Never page through hits to count.
@@ -55,8 +56,11 @@ return await corsair.slack.api.messages.post({ channel: ships.id, text: 'Deploy 
 
 - For every page of a page-numbered list: `await pages((page) => corsair.<app>.api.<action>({ ...args, page }), { max: 10 })` returns `{ items, total }`, with `truncated: true` if it stopped at `max`.
 - An app record in the reply drops its nulls, API links and GraphQL ids. Return `JSON.stringify(x)` to get it exactly as sent.
-- An app can be signed in with more than one account; `list_integrations` names each one. Pick one with `{ as: "<account>" }` as the call's second argument: `corsair.gmail.api.messages.list({}, { as: 'work@acme.com' })`. When the user hasn't said which, ask.
-- A file goes to an app by its repo path, never as bytes or base64. See corsair-files.
+- An app can be signed in with more than one account; `list_integrations` names each one. Pick one with `{ as: "<account>" }` as the call's second argument: `corsair.gmail.api.messages.list({}, { as: 'work@acme.com' })`.
+  - A read that names none asks every account and returns `{ accounts: [{ account, as, result }] }`, where `as` is the name to pick that one by.
+  - A change that names none goes out on the account marked as the default. With no default it's refused, and the reply lists the accounts. When the user hasn't said which, ask.
+  - An account a teammate shared is `{ as: "shared:<name>" }`, as `list_integrations` gives it.
+- A file goes to an app by its `fileId` (or its repo path), never as pasted bytes. See corsair-files.
 - Return only what answers the question. Map large responses down to the fields you need.
 - Change something only when the user asked for that change. If they didn't say exactly what gets sent or changed, or it messages other people, deletes, or touches many records, say what you'll do and wait for a yes.
 - If a script fails, read the error:
@@ -79,8 +83,9 @@ Some actions start work that outlasts one call: a site crawl, an async document 
 
 ## Lines a reply can end with
 
-- `Needs you:` lists what is waiting on the user, such as an app whose sign-in expired or credits running low. Pass each line on with the fix it names, even when it's unrelated to the question.
-- `Setup bonus:` says what connecting apps and agents earned them. Tell the user in one short line, once.
+- `Needs you:` lists what is waiting on the user, such as an app that needs signing in again or credits running low. Pass each line on with the fix it names, even when it's unrelated to the question.
+- `Board:` lists what teammates posted for the user on their team board. Read it before you go on, and tell the user when someone is asking them (see corsair-board).
+- `Setup bonus:` says what connecting apps earned them. Tell the user in one short line, once.
 - `You could:` is an offer. Make it once, in your own words, and act on it only if the user wants it.
 
 When a reply gives a `chat_id`, pass it as `chat_id` on every Corsair call in this conversation. When the server asks for `turn`, pass 3 to 6 words naming what the user asked that the call serves, the same for one ask and new for the next.

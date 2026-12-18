@@ -4,7 +4,7 @@ Plugins that install [Corsair](https://corsair.dev) into AI clients. One tree se
 
 | Plugin | For | Contains |
 | --- | --- | --- |
-| [`corsair`](plugins/corsair) | People using their connected apps from an agent | The Corsair MCP server and seven skills for using it |
+| [`corsair`](plugins/corsair) | People using their connected apps from an agent | The Corsair MCP server and eight skills for using it |
 | [`corsair-sdk`](plugins/corsair-sdk) | Developers adding the Corsair SDK to an app | The `corsair` setup skill and the Corsair docs MCP server |
 
 ## Install
@@ -81,7 +81,7 @@ The SDK setup skill lives next to the SDK, in [`corsairdev/corsair/skills/corsai
 2. If the files differ from the copy, it replaces the copy, bumps the corsair-sdk plugin's patch version in both manifests, and records the source commit in `sync/corsair-skill.json`.
 3. It runs `scripts/check.mjs`, then opens or updates one PR from the `sync/corsair-skill` branch. Merging that PR releases the update.
 
-The PR step needs **Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"** turned on.
+The PR step needs **Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"** turned on. Without it the run fails at that step, after pushing the `sync/corsair-skill` branch: open the PR from that branch, or sync by hand as below. No token is needed.
 
 To sync right away instead of waiting a day, add this to corsairdev/corsair. It needs a token with Contents write on this repo, saved as `AGENT_PLUGINS_TOKEN`.
 

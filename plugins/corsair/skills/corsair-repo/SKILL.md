@@ -7,7 +7,7 @@ description: Use when the person wants to save, find or change something kept in
 
 Some Corsair links come with a repo: a GitHub repository Corsair keeps for the person, where everything is a file, mostly markdown with frontmatter. Their notes, people and companies, deals, issues, memories, inbox, uploaded files, skills and automations live there, with one folder per space (named after the link, such as `work/` or `personal/`). Corsair checks every commit against rules the folders define and refuses one that breaks them.
 
-If this connection has no `repo` tool, the link has no repo, and memories, to-dos, files and automations aren't available either. When the person asks for something that needs one, tell them plainly that their Corsair account doesn't have it on this link. Only if their Corsair home (hub.corsair.dev/me) shows a step to connect a GitHub repo can they add one there; don't send them looking for one otherwise, and don't promise it.
+If this connection has no `repo` tool, the link has no repo, and memories, to-dos and automations aren't available either. Handing a file to an app still works (see corsair-files). When the person asks for something that needs one, tell them plainly that their Corsair account doesn't have it on this link. Only if their Corsair home (hub.corsair.dev/me) shows a step to connect a GitHub repo can they add one there; don't send them looking for one otherwise, and don't promise it.
 
 ## Find before you open
 
@@ -51,12 +51,12 @@ Nothing is saved until the commit succeeds. Commit only what the person asked fo
 
 - **Memories.** Files under `<space>/memory/`, kept with the `memory` tool (below).
 - **To-dos and asks.** Files under `<space>/inbox/`, added with `corsair inbox` (see corsair-items).
-- **Files that aren't text.** A PDF, an image or a spreadsheet goes in with `upload_file` (see corsair-files), which saves it under `<space>/downloads/` with its text beside it.
+- **Files that aren't text.** A PDF, an image or a spreadsheet goes in with `upload_file` (see corsair-files), which saves it under `<space>/downloads/` with its text beside it. To keep a file an app returns here too, add `{ repo: true }` as that call's second argument.
 - **Skills.** `skills/<name>/SKILL.md` with `name` and `description` in its frontmatter. Every space shares them.
 - **Automations.** See corsair-automations.
 - **Records in connected apps.** Link them with a reference such as `@gmail:<id>` instead of copying their contents in.
 
-Never put credentials, tokens or keys in the repo, or binary files outside `<space>/downloads/`. Don't change `permissions.yaml` to share something the person didn't ask to share.
+Never put passwords, tokens or keys in the repo, or binary files outside `<space>/downloads/`. Don't change `permissions.yaml` to share something the person didn't ask to share.
 
 If a command says the link reaches one space only, keep to that space.
 
