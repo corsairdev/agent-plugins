@@ -57,7 +57,7 @@ return await corsair.slack.api.messages.post({ channel: ships.id, text: 'Deploy 
 - For every page of a page-numbered list: `await pages((page) => corsair.<app>.api.<action>({ ...args, page }), { max: 10 })` returns `{ items, total }`, with `truncated: true` if it stopped at `max`.
 - An app record in the reply drops its nulls, API links and GraphQL ids. Return `JSON.stringify(x)` to get it exactly as sent.
 - An app can be signed in with more than one account; `list_integrations` names each one. Pick one with `{ as: "<account>" }` as the call's second argument: `corsair.gmail.api.messages.list({}, { as: 'work@acme.com' })`.
-  - A read that names none asks every account and returns `{ accounts: [{ account, as, result }] }`, where `as` is the name to pick that one by.
+  - A read that names none asks each account, up to four, and returns `{ accounts: [{ account, as, result }] }`, where `as` is the name to pick that one by.
   - A change that names none goes out on the account marked as the default. With no default it's refused, and the reply lists the accounts. When the user hasn't said which, ask.
   - An account a teammate shared is `{ as: "shared:<name>" }`, as `list_integrations` gives it.
 - A file goes to an app by its `fileId` (or its repo path), never as pasted bytes. See corsair-files.
