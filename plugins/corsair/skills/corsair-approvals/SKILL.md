@@ -10,15 +10,15 @@ Every action has a risk level: read, write, or destructive. The Corsair connecti
 | Mode (as Corsair labels it) | Reads | Writes | Destructive |
 | --- | --- | --- | --- |
 | Read (`readonly`) | allowed | refused | refused |
-| Cautious (`cautious`, the default) | allowed | allowed | need approval |
+| Cautious (`cautious`) | allowed | allowed | need approval |
 | Strict (`strict`) | allowed | need approval | refused |
 | Open (`open`) | allowed | allowed | allowed |
 
-You can't change the mode. Whoever manages the connection sets it in Corsair.
+You can't change the mode. Whoever manages the connection sets it in Corsair. A new account's first link usually starts in Open, and a link made later may start in Cautious, so don't assume either.
 
-No tool reports this connection's mode, so don't guess it. Work from what you can see: no `run_script` tool usually means the link is Read, no `get_connect_link` tool means it can't add apps, and a "blocked by permission mode" error names the mode. Otherwise explain the four modes and say the link's settings in Corsair show which one applies.
+No tool reports this connection's mode, so don't guess it. Work from what you can see: no `run_script` tool usually means the link is Read, no `get_connect_link` tool means it can't add apps, and a "blocked by permission mode" error names the mode. Otherwise explain the four modes and say the link's page in Corsair shows which one applies.
 
-Your client may also ask the user to confirm each `run_script`, `repo` or `memory` call, because those tools can change or delete things. `list_integrations`, `list_operations`, `search`, `file_access` and `get_job` are marked read-only, so clients usually run them without asking. Those prompts come from the client, not from Corsair, and are separate from everything below.
+Your client may also ask the user to confirm each `run_script`, `repo` or `memory` call, because those tools can change or delete things. `list_integrations`, `list_operations`, `search` and `get_job` are marked read-only, so clients usually run them without asking. Those prompts come from the client, not from Corsair, and are separate from everything below.
 
 ## What you'll see and what to do
 

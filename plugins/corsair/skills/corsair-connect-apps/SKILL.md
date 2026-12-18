@@ -11,27 +11,40 @@ The JSON below shows each tool's own arguments. When the Corsair server asks you
 
 ## Steps
 
-1. **See what's connected.** Call `list_integrations` without a filter. Each app is in one of four states, given in words and in the result's fields:
-   - "connected and ready to use" (`connected: true`): use it. `account` names who it's signed in as, when the app says, and `accounts` lists each one when there are several.
-   - "set up, but nobody has signed in yet" (`on_instance: true`, `connected: false`): go to step 3.
-   - "can be connected from here" (`available_to_add: true`): go to step 3.
-   - "needs setting up before it can be connected" (none of those): see "When there's no link" below.
+1. **See what's connected.** Call `list_integrations` with no arguments. The reply says in words what each app needs:
+   - **Connected and ready to use** (`connected: true`): use it. `account` names who it's signed in as, when the app says, and `accounts` lists each one when there are several.
+   - **Set up, but not connected yet**, or **can be connected from here**: go to step 3.
+   - **Needs signing in again**, or **needs a new key**: the app refused the one stored here on its last call. The reply quotes what the app said. Go to step 3.
+   - **Has a key saved without everything it needs**: the reply names what's missing. Go to step 3; the page lets the user add it.
+   - **Needs no sign-in and can be used now**: it runs on Corsair's own account. Use it. Calls that have a price spend the user's Corsair credits.
+   - **Needs setting up before it can be connected**: see "When there's no link" below.
 2. **Look up an app that isn't listed.** Call `list_integrations` with `search`, for example `{"search": "notion"}`. It matches the apps here and the ones that could be added. Use the `id` it returns in every later call. Don't guess ids: Google Calendar is `googlecalendar`.
-3. **Get the link.** Call `get_connect_link` with `{"integration": "<id>"}`. It adds the app first if it isn't here yet.
+3. **Get the link.** Call `get_connect_link` with `{"integration": "<id>"}`. It adds the app first if it isn't here yet. Do this right away when the user asked for the app, and only for an app the request needs.
 4. **Hand it over.** What you say depends on whether the chat shows Corsair's card:
    - **The chat shows a Corsair card** with the app's name and a **Connect** button (claude.ai and other clients that show MCP Apps). Tell the user to press Connect on the card. Don't paste the link as well: two ways to sign in for one app reads as two steps.
    - **No card** (most coding agents and terminals). Give the user the `connect_url` exactly as returned; the result text repeats it.
 
-   Then ask them to tell you when they've signed in, and stop.
+   Then ask them to tell you when they're done, and stop.
 5. **Confirm.** When the user says they're done, call `list_integrations` again. The app should read "connected and ready to use" (`connected: true`). A `get_connect_link` reply with `just_connected` means they connected it just now from the link they were shown. Then do what they first asked for.
+6. **Ask once about later apps.** The first time an app connects, ask whether the user wants other apps added through Corsair too. If they say yes, remember it the way you keep their other preferences.
+
+## Keys instead of a sign-in
+
+Some apps have no sign-in and take the user's own key. The reply then has `needs_key: true`, and the page asks for the key.
+
+- Before they open the page, tell them in one line where that app gives out keys, usually its account or developer page, and that Corsair stores the key encrypted.
+- Never ask for a key, a client ID or a secret in the chat. They're typed on Corsair's page only.
+- When the reply has `own_oauth_app`, the page first asks the user to create an OAuth app with that service. Pass on the `redirect_uri` it gives, exactly, and say they can make the app before opening the link, because the link runs out sooner than that takes. You can get a new one.
 
 ## More than one account
 
-For an app that's already signed in, `get_connect_link` gives a link that adds another account. Afterwards `list_integrations` lists each account, and a script picks one with `{ as: "<account>" }` as the call's second argument (see corsair-data). When the user hasn't said which account to use, ask.
+For an app that's already connected, `get_connect_link` gives a link that adds another account or signs one in again; its page asks which. Don't offer it unless the user asks. An app holds up to five accounts. `list_integrations` then lists each one, and a script picks one with `{ as: "<account>" }` as the call's second argument (see corsair-data).
+
+A teammate can share one of their accounts. `list_integrations` lists it as shared, with who shared it, whether it's read-only and when it ends. Pick it with `{ as: "shared:<name>" }`, exactly as listed.
 
 ## "Set up Corsair for me"
 
-Call `list_integrations` to see what's connected. Ask which apps they use for work, or take the ones they named, then `get_connect_link` for each. Once one connects, do one small real thing with it they'd want (their newest emails, today's meetings, open issues) so they see it work, then offer the next app.
+Call `list_integrations` to see what's connected, then `get_connect_link` for each app they use, or the ones they named. Start with Gmail and Google Calendar, not only developer tools. Once one connects, do one small real thing with it they'd want (their newest emails, today's meetings, open issues) so they see it work, then offer the next app.
 
 ## The card
 
@@ -57,12 +70,13 @@ Some apps come back with `connected: true` and no link. There is nothing to sign
 ## When there's no link
 
 - **There's no `get_connect_link` tool.** This connection can't add apps. Tell the user to connect the app in Corsair, or to allow this link to add apps, then confirm with `list_integrations`.
-- **`connect_blocked_by` is set, or the result says the app "has no sign-in link yet".** Whoever manages this Corsair connection, or the Corsair project behind it, has to finish setting the app up first, for example by adding its OAuth credentials. Tell the user that, quote the reason, and stop.
+- **Corsair doesn't have the app at all.** Say so, and send Corsair the request with `submit_feedback` (see corsair-data).
+- **`connect_blocked_by` is set, or the result says the app "has no sign-in link yet".** Whoever manages this Corsair connection, or the Corsair project behind it, has to finish setting the app up first, for example by registering its OAuth app. Tell the user that, quote the reason, and stop.
 - **"not permitted to authorize it. An admin has to connect it."** This connection can use apps but not connect new ones. Whoever manages the connection can connect the app in Corsair, or allow it to send connect links.
 
 ## When a call fails because an app isn't connected
 
-A `search` script or `run_script` can fail with "<app> is not connected. Connect it here: <url>". Treat that URL the same way: hand it over, wait, confirm with `list_integrations`, then run the original call again. If it says "no connect link could be made" instead, tell the user the reason it gave and stop.
+A `search` script or `run_script` can fail with "<app> is not connected. Connect it here: <url>", sometimes with what's missing. Treat that URL the same way: hand it over, wait, confirm with `list_integrations`, then run the original call again. If it says "no connect link could be made" instead, tell the user the reason it gave and stop.
 
 ## Example
 
