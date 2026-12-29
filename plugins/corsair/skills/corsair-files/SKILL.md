@@ -52,7 +52,7 @@ return await corsair.gmail.api.messages.send({
 });
 ```
 
-Apps name this argument differently (`file`, `attachments`, `input`), so look the action up with `list_operations` first (see corsair-data).
+Apps name this argument differently (`file`, `attachments`, `input`), so look the action up with `actions()` in a script first (see corsair-data).
 
 ## Files an app returns
 
@@ -68,7 +68,7 @@ In the reply you see, a small file's base64 is replaced by `contentOmitted: "hel
 
 ## Read what a file says
 
-These only read, so call them in `search` with `script`:
+Call these in a script. They only read:
 
 - `corsair.files.api.files.text({ fileId })` gives the text 20,000 characters at a time. `offset` takes the last reply's `nextOffset`, and `length` goes up to 100,000. A longer PDF marks its pages with `[page N]`.
 - `corsair.files.api.files.find({ fileId, query: "termination clause" })` gives the passages that match, with the page or slide each is on. Use it for a long document instead of reading every page.
@@ -80,7 +80,7 @@ A scan or a photo has no text of its own. A document app, such as Reducto, can r
 
 - A file read from an app: an hour after its last use, a day at most. After that its `fileId` fetches it from the app again, for 30 days after the last use.
 - Any other file, such as an upload: a day. Then the user has to give it again.
-- `corsair.files.api.files.keep({ fileId })` holds one until it's deleted, and `files.delete({ fileId })` deletes Corsair's copy now. Both go in `run_script`. Use them when the user asks. The app a file came from keeps its own.
+- `corsair.files.api.files.keep({ fileId })` holds one until it's deleted, and `files.delete({ fileId })` deletes Corsair's copy now. Use them when the user asks. The app a file came from keeps its own.
 
 A workspace's owner can choose that Corsair keeps no copy of files. Then a file comes back with `held: false`. Its `fileId` still reads it, and passes it on when the app gives a link of its own. When a reply says the workspace keeps no copy, do what it says: download the file and pass it on in one script, giving the other app `{ base64: file.contentBase64, filename }`. That works for files up to 700 KB. An uploaded file is held for 15 minutes there, so use it right away.
 

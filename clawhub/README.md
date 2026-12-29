@@ -28,7 +28,7 @@ The same plugin installs in Claude Code, Codex, Cursor, Gemini CLI and Hermes Ag
 ## What the plugin does on your machine and the network
 
 - It connects to `https://mcp.corsair.dev/mcp` over HTTPS and sends Corsair the requests you make. Corsair reads and acts in the apps you've connected to your Corsair account, with the access you gave each app when you connected it.
-- Some apps run on Corsair's own account and bill each call to your Corsair credits. `list_operations` shows each action's price; when credits run out, the call doesn't run.
+- Some apps run on Corsair's own account and bill each call to your Corsair credits. The skills have the agent look an action up first, which shows its price; when credits run out, the call doesn't run.
 - To upload a file from your machine, `upload_file` returns a short-lived upload link, and the agent sends that one file to it with `curl`. Corsair deletes the file within a day. The corsair-files skill has the agent write that command itself, taking only the link from Corsair's reply, and never read or paste the file; OpenClaw's own exec approvals still apply.
 - When an app returns a file, Corsair holds a copy for an hour after its last use, a day at most, so the agent can read it again or pass it on. A workspace's owner can choose that Corsair keeps no copy.
 - If you're on a team in Corsair, the corsair-board skill has the agent post a line on your team's board after it changes something a teammate may care about. Only your team sees the board.

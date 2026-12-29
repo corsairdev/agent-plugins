@@ -16,9 +16,9 @@ Every action has a risk level: read, write, or destructive. The Corsair connecti
 
 You can't change the mode. Whoever manages the connection sets it in Corsair. A new account's first link usually starts in Open, and a link made later may start in Cautious, so don't assume either.
 
-No tool reports this connection's mode, so don't guess it. Work from what you can see: no `run_script` tool usually means the link is Read, no `get_connect_link` tool means it can't add apps, and a "blocked by permission mode" error names the mode. Otherwise explain the four modes and say the link's page in Corsair shows which one applies.
+No tool reports this connection's mode, so don't guess it. Work from what you can see: a script that stopped before a write because it only reads means the link is Read, no `get_connect_link` tool means it can't add apps, and a "blocked by permission mode" error names the mode. Otherwise explain the four modes and say the link's page in Corsair shows which one applies.
 
-Your client may also ask the user to confirm each `run_script` call, because it can change or delete things. `list_integrations`, `list_operations`, `search` and `get_job` are marked read-only, so clients usually run them without asking. Those prompts come from the client, not from Corsair, and are separate from everything below.
+Your client may also ask the user to confirm each `run_script` call, a read too, because the same tool can change or delete things. `list_integrations` and `get_job` are marked read-only, and so is `run_script` on a Read link, so clients usually run those without asking. Those prompts come from the client, not from Corsair, and are separate from everything below.
 
 ## What you'll see and what to do
 
@@ -34,7 +34,7 @@ Stop. Tell the user it was denied and ask what they'd like instead. Don't retry.
 **"... timed out waiting for approval."**
 The request expired. Ask whether to request it again. If yes, run the call again to get a new link.
 
-**"... is blocked by permission mode 'readonly'"** (or `'strict'`)
+**"... is blocked by permission mode 'readonly'"** (or `'strict'`), or a script that stopped before a write because it only reads
 This connection can't do that kind of action at all. Tell the user which action was blocked and that whoever manages the connection can change its mode in Corsair. Don't look for a workaround.
 
 **"... requires user approval before it can run"** with no link

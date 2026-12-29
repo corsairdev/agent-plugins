@@ -1,50 +1,62 @@
 ---
 name: corsair-data
-description: Use when answering a question from the user's connected apps (find a message, summarize recent emails, check a calendar, look up an issue, a deal or a file, count or rank records) or doing something in an app right now (send, create, update, delete). Explains search (and its `script` for live reads), list_operations, run_script, get_job, accounts, the lines a reply can end with, and when to send submit_feedback.
+description: Use when answering a question from the user's connected apps (find a message, summarize recent emails, check a calendar, look up an issue, a deal or a file, count or rank records) or doing something in an app right now (send, create, update, delete). Explains run_script and what a script calls (search(), actions() and an app's live API), get_job, accounts, the lines a reply can end with, and when to send submit_feedback.
 ---
 
 # Read and act on connected apps
 
-Two Corsair tools reach the user's data:
+One Corsair tool, `run_script`, reaches the user's data. It runs a JavaScript snippet, and the snippet calls:
 
-| | `search` | `run_script` |
-| --- | --- | --- |
-| Reads | Data Corsair has synced from connected apps (mail, chat, issues, docs, calendars, files). With `script`, an app's live API | The app's live API |
-| Writes | No. A `script` stops at the first write, before it runs | Yes: send, create, update, delete |
-| Best for | Any question about their data, the newest mail or issues too | Any change |
+| In a script | What it does |
+| --- | --- |
+| `search(question, options?)` | Finds data Corsair has synced from connected apps (mail, chat, issues, docs, calendars, files). Best for any question about their data, the newest mail or issues too |
+| `actions(app, what)` | Lists the app's actions that do `what`, with their exact names and arguments |
+| `corsair.<app>.api.<action>(args)` | Calls the app's live API, to read or to change something: send, create, update, delete |
 
-Start every question with `search`. Use `run_script` only to change something. If this connection has no `run_script`, it can't change anything in the apps: say so.
+Start every question with `search()`. Each `run_script` call is a turn, so one script that does all it can beats several. On a connection that can only read, a script stops at the first write, before it runs. If this connection has no `run_script`, read with its `search` tool; it can't change anything in the apps: say so.
 
 ## search
 
-Call it once with the whole question in `query`: one self-contained line, not the conversation. Resolve "it", "them" and "that thread" yourself, and keep names, ids, quoted phrases and time or state words ("yesterday", "unread", "assigned to me") as written. Pass `timeZone` (the user's IANA zone, such as `Asia/Kolkata`) when you know it, so "today" is their today.
+`return await search("the whole question")` answers most questions. Write one self-contained line, not the conversation. Resolve "it", "them" and "that thread" yourself, and keep names, ids, quoted phrases and time or state words ("yesterday", "unread", "assigned to me") as written.
 
-- Search can't negate. Leave "not X" out of `query` and filter the results yourself.
+Search can't negate. Leave "not X" out of the question and filter the results yourself.
+
+Options go in the second argument, such as `search("open bugs", { apps: ["linear"], sort: "recent" })`:
+
+- `timeZone` (the user's IANA zone, such as `Asia/Kolkata`) when you know it, so "today" is their today.
 - `keywords` adds other ways the thing is written: `["offer letter", "employment agreement"]`.
 - `sort: "recent"` for the newest first; the default ranks by relevance.
 - `after` and `before` (ISO times) keep to a period.
 - `apps` only when the user named where to look.
 - For "how many" or "who did the most", pass `count_by` (`total`, `author`, `state`, `app`, `kind` or `assignee`). Never page through hits to count.
 
-What the reply holds:
+What it returns:
 
 - A hit's `answer` and `links` usually answer without opening it.
-- The reply says what it covered and what it couldn't. When nothing matched, it says so (`answerable: false`). Near misses and hits marked possible are leads, not answers: don't present them as the answer.
+- `coverage` says what it covered and what it couldn't. When nothing matched, `coverage.answerable` is false. Near misses and hits marked possible are leads, not answers: don't present them as the answer.
 - When `coverage.answer.complete` is false, records may be missing and `gaps` says why; check those before you answer.
 - Search reads a copy that can lag the app, so treat a hit as a lead and read the app live (below) on any doubt: the verdict isn't complete; the question is about current state or the newest item (open, failing, merged, latest, today, who replied); you'll state an exact count, time or detail as fact; or a hit is older than the question needs. Say whether you answered from the copy or the live read. Answer from the copy alone only when its verdict is complete and nothing asked could have changed since its `asOf`.
-- `ids` (up to 20) opens records in full. With one id, `page` reads the next page of a long record.
-- `follow` walks from one hit (`{ id: <the hit's open.id>, go: <a word from its go list> }`) to the records around it: `older`, `newer`, `around`, `thread`, `author`, `assignee`, `related` or `with`. `n` is how many (default 5, up to 20). A reply with more names the next call in `more`; pass it back as given.
+- `search({ ids: [<the hit's open.id>] })` opens up to 20 records in full. With one id, `page` reads the next page of a long record.
+- `search({ follow: { id: <the hit's open.id>, go: <a word from its go list> } })` walks from one hit to the records around it: `older`, `newer`, `around`, `thread`, `author`, `assignee`, `related` or `with`. `n` is how many (default 5, up to 20). A reply with more names the next call in `more`; pass it back as `follow`, as given.
 
 ### Reading an app live
 
-An app search can't cover comes back named. To read it, or to read a record live, call `search` with `script` instead of a query. The other arguments are ignored. The script is written the same way as `run_script`'s (below) and is read-only: it stops before any write.
+An app search can't cover comes back named. To read it, or to read a record live, call the app in a script. When code can decide, search and read in the same one:
+
+```js
+const found = await search('open issues in acme/web', { apps: ['github'] });
+if (found.coverage?.answerable !== false) return found;
+return await corsair.github.api.issues.list({ owner: 'acme', repo: 'web', state: 'open' });
+```
+
+Don't guess an action's name or arguments: a wrong list call can return less than the user has and look complete. Call one you saw in `actions()` or in a search reply's `next`, or look it up first (step 1 below).
 
 ## Making a change
 
-1. Find the actions: `list_operations` with the app and what to do, such as `{"integrations": "slack", "search": "post a message"}`. Ask for every action the task needs in one call, as a list: `{"integrations": "github", "search": ["list pull requests", "list reviews"]}`. With `search`, it returns only the matching actions with their arguments, ready for one `run_script`. A single match, or an action's exact path (`github.api.issues.create`) as `search`, also gives its return shape. Without `search`, it lists each action's name and risk. Don't guess argument names.
-2. Run one `run_script` that does the lookups and the change together.
+1. Find the actions: `return await actions("slack", "post a message")`. Ask for every action the task needs in one call, as a list: `actions("github", ["list pull requests", "list reviews"])`. It returns the matching actions with their risk and arguments. A single match, or an action's exact path (`github.api.issues.create`), also gives its return shape. When a line only names the arguments, `{ full: true }` as the third argument spells them out. Without `what`, it lists each action's name and risk.
+2. Run one script that does the lookups and the change together.
 
-A script is the body of an async function. `corsair` is in scope; `return` the result. There is no network, filesystem or `import`, and it stops at 25 seconds. Run independent calls together with `Promise.all`.
+A script is the body of an async function. `corsair`, `search` and `actions` are in scope; `return` the result. There is no network, filesystem or `import`, and it stops at 25 seconds. Run independent calls together with `Promise.all`.
 
 ```js
 const { channels = [] } = await corsair.slack.api.channels.list({});
@@ -62,10 +74,11 @@ return await corsair.slack.api.messages.post({ channel: ships.id, text: 'Deploy 
 - A file goes to an app by its `fileId`, never as pasted bytes. See corsair-files.
 - Return only what answers the question. Map large responses down to the fields you need.
 - Change something only when the user asked for that change. If they didn't say exactly what gets sent or changed, or it messages other people, deletes, or touches many records, say what you'll do and wait for a yes.
+- `search()` and `actions()` return `{ error }` when they fail. A `corsair` call throws, so wrap one that may fail in `try`/`catch` to keep the rest of the script's results.
 - If a script fails, read the error:
   - "is not connected": connect the app (see corsair-connect-apps), then run it again.
   - "Approval required", "requires user approval", "was denied", "timed out waiting for approval" or "is blocked by permission mode": see corsair-approvals.
-  - A rejected argument: look the action up again with `list_operations` and fix the call.
+  - A rejected argument: look the action up again with `actions()` and fix the call.
   - Credits ran out, a spend limit is used up, or the action isn't offered: the call didn't run. Tell the user what the reply says and don't retry. Don't send them a link to buy credits yourself.
 - A script that fails partway already made the changes before the failing line. Rerun only the part that didn't happen.
 - A reply that says the fault is on Corsair's side: tell the user and stop. Retrying or reconnecting won't help. See "Telling Corsair about a problem".

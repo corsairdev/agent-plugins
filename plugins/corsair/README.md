@@ -43,7 +43,7 @@ hermes mcp login corsair
 
 Hermes stores and refreshes the sign-in. Cron jobs and the messaging gateway can't open a browser, so sign in before you use Corsair from them.
 
-The `corsair` server is marked `trust: untrusted`, so Hermes asks before each tool that changes something: `run_script` (sending, creating, updating or deleting in your apps), `upload_file`, `get_connect_link` and `submit_feedback`. Searching and reading (`list_integrations`, `list_operations`, `search`, `get_job`) run without asking. Hermes loads the skills as `corsair:<skill>`, for example `corsair:corsair-data`.
+The `corsair` server is marked `trust: untrusted`, so Hermes asks before each tool that can change something: `run_script`, `upload_file`, `get_connect_link` and `submit_feedback`. `run_script` also does the searching and reading, so Hermes asks for those too, unless the link you signed in with can only read. `list_integrations` and `get_job` run without asking. Hermes loads the skills as `corsair:<skill>`, for example `corsair:corsair-data`.
 
 ## What the plugin does on your machine and the network
 

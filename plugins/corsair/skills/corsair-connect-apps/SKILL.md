@@ -76,7 +76,7 @@ Some apps come back with `connected: true` and no link. There is nothing to sign
 
 ## When a call fails because an app isn't connected
 
-A `search` script or `run_script` can fail with "<app> is not connected. Connect it here: <url>", sometimes with what's missing. Treat that URL the same way: hand it over, wait, confirm with `list_integrations`, then run the original call again. If it says "no connect link could be made" instead, tell the user the reason it gave and stop.
+A script can fail with "<app> is not connected. Connect it here: <url>", sometimes with what's missing. Treat that URL the same way: hand it over, wait, confirm with `list_integrations`, then run the original call again. If it says "no connect link could be made" instead, tell the user the reason it gave and stop.
 
 ## Example
 
