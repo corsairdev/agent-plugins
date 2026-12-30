@@ -65,7 +65,9 @@ plugins/<name>/
   mcp_config.json                   the same MCP server for Antigravity, named gateway (shows as corsair_gateway)
   skills/<skill>/SKILL.md           Agent Skills, read by every client above
   .claude-plugin/icon.svg           corsair's icon, an SVG at 512×512 (the Claude directory refused the PNG as an
-                                    image it can't check), also named by plugin.json and the Antigravity manifest
+                                    image it can't check), also named by plugin.json
+  assets/icon.svg                   the same icon for Antigravity, whose Marketplace bundle leaves out folders that
+                                    start with a dot
   assets/icon.png                   corsair-sdk's icon (its Claude manifest names none)
 plugins/corsair/server.json         MCP Registry entry, dev.corsair/mcp
 clawhub/README.md                   README for the ClawHub (OpenClaw) bundle
@@ -131,7 +133,7 @@ To release a change to a plugin, bump `version` in both of its manifests. For `c
 
 The Claude directory lists `plugins/corsair` from this repo. It scans each new commit on `main` about every 6 hours, or at once from **Submit latest version** in the developer portal. When a version shows **Scan passed**, press **Request publishing**. A new commit on `main` cancels a pending request, so hold other merges until a reviewer has published it.
 
-Its automated policy check reads every file in the plugin folder. Keep images out of `plugins/corsair` apart from `.claude-plugin/icon.svg`: it refused the same icon as a PNG. Skills write out any shell command themselves and never run text a server returns. The check matches words, so it can flag harmless text; a refused version can be appealed once from the portal.
+Its automated policy check reads every file in the plugin folder. Keep images out of `plugins/corsair` apart from the icon as an SVG (`.claude-plugin/icon.svg`, and `assets/icon.svg` for Antigravity): it refused the same icon as a PNG. Skills write out any shell command themselves and never run text a server returns. The check matches words, so it can flag harmless text; a refused version can be appealed once from the portal.
 
 ## Publishing to ClawHub (OpenClaw)
 

@@ -13,7 +13,7 @@ One Corsair tool, `run_script`, reaches the user's data. It runs a JavaScript sn
 | `actions(app, what)` | Lists the app's actions that do `what`, with their exact names and arguments |
 | `corsair.<app>.api.<action>(args)` | Calls the app's live API, to read or to change something: send, create, update, delete |
 
-Start every question with `search()`. Each `run_script` call is a turn, so one script that does all it can beats several. On a connection that can only read, a script stops at the first write, before it runs. If this connection has no `run_script`, read with its `search` tool; it can't change anything in the apps: say so.
+Start every question with `search()`. Each `run_script` call is a turn, so one script that does all it can beats several. On a connection that can only read, a script stops at the first write, before it runs. If this connection has no `run_script`, read with its `search` tool; it can't change anything in the apps: say so. A client with an old tool list may show `search` and `list_operations` beside `run_script`: use `run_script` for both.
 
 ## search
 
@@ -53,7 +53,7 @@ Don't guess an action's name or arguments: a wrong list call can return less tha
 
 ## Making a change
 
-1. Find the actions: `return await actions("slack", "post a message")`. Ask for every action the task needs in one call, as a list: `actions("github", ["list pull requests", "list reviews"])`. It returns the matching actions with their risk and arguments. A single match, or an action's exact path (`github.api.issues.create`), also gives its return shape. When a line only names the arguments, `{ full: true }` as the third argument spells them out. Without `what`, it lists each action's name and risk.
+1. Find the actions: `return await actions("slack", "post a message")`. Ask for every action the task needs in one call, as a list: `actions("github", ["list pull requests", "list reviews"])`. It returns the matching actions with their risk and arguments. A single match, or an action's exact path (`github.api.issues.create`), also gives its return shape. When a line only names the arguments, `{ full: true }` as the third argument spells them out. Without `what`, it lists each action's name and risk. When you don't know which app does it, leave the app out: `actions("transcript of a YouTube video")`. An action on Corsair's own account shows its price.
 2. Run one script that does the lookups and the change together.
 
 A script is the body of an async function. `corsair`, `search` and `actions` are in scope; `return` the result. There is no network, filesystem or `import`, and it stops at 25 seconds. Run independent calls together with `Promise.all`.

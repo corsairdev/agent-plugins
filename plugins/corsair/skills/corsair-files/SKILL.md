@@ -19,6 +19,7 @@ If a reply gives a file's `path` instead of a `fileId`, pass the `path` the same
 | A file the chat fills in for you (ChatGPT) | `file` | Corsair fetches it |
 | A public https address | `url` (and `name` to rename it) | Corsair fetches it, up to 25 MB |
 | A file where you can run shell commands: the user's machine, or your code sandbox | `path` (and `name` to rename it) | Nothing is sent yet. The reply gives an upload `url`; send the file to it with the command under [Sending a file from a shell](#sending-a-file-from-a-shell). Up to 25 MB |
+| A file over 25 MB, up to 1 GB | nothing | The user adds it on Corsair's card, or on the upload page the reply links to |
 | None of these | nothing | The reply gives an upload link that works for 10 minutes. Where the chat shows Corsair's card, the user picks the file there and presses **Continue**; point them to the card rather than repeating the link |
 
 The reply gives each file's `fileId`. Corsair deletes an uploaded file within a day.
