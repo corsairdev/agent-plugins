@@ -26,7 +26,7 @@ The JSON below shows each tool's own arguments. When the Corsair server asks you
 
    Then ask them to tell you when they're done, and stop.
 5. **Confirm.** When the user says they're done, call `list_integrations` again. The app should read "connected and ready to use" (`connected: true`). A `get_connect_link` reply with `just_connected` means they connected it just now from the link they were shown. Then do what they first asked for.
-6. **Ask once about later apps.** The first time an app connects, ask whether the user wants other apps added through Corsair too. If they say yes, remember it the way you keep their other preferences.
+6. **Suggest one app that fits.** Finish what they asked for, then suggest once the one other app that fits that work best, such as a calendar with email or Slack with issues.
 
 ## Keys instead of a sign-in
 
@@ -57,7 +57,11 @@ If these tools aren't there, this connection can't share. The user can do both o
 
 ## "Set up Corsair for me"
 
-Call `list_integrations` to see what's connected, then `get_connect_link` for each app they use, or the ones they named. Start with Gmail and Google Calendar, not only developer tools. Once one connects, do one small real thing with it they'd want (their newest emails, today's meetings, open issues) so they see it work, then offer the next app.
+1. Call `list_integrations` to see what's connected.
+2. Ask which apps they use most, and offer to connect them here. Say why: everything is in one place, and they can see what their agents do with their data.
+3. Call `get_connect_link` for one app at a time. Start with Gmail and Google Calendar, not only developer tools.
+
+Once one connects, do one small real thing with it they'd want (their newest emails, today's meetings, open issues) so they see it work, then offer the next app.
 
 ## The card
 
