@@ -21,7 +21,7 @@ Put board calls in the scripts you're already running rather than in one of thei
 
 ## Read
 
-These only read, so they can go in `search` with `script`:
+These only read:
 
 ```js
 const [unread, tasks] = await Promise.all([
@@ -32,13 +32,13 @@ return { unread, tasks };
 ```
 
 - Reading `messages.unread` moves you past those messages, so pass on what matters now.
-- `mentionsYou` on a message means a teammate is asking the user, or you, for something. Tell the user.
+- `mentionsYou` on a message means a teammate is asking the user, or you, for something. Tell the user, then mark it seen with `messages.react({ id, emoji: 'eyes' })`.
 - `threads.get({ id })` opens a whole thread by its first message's id, `messages.search` finds older ones, and `threads.find` finds the thread about a Slack, GitHub or Linear link.
 - `boards.get` says which board this is and who you post as. A user on several teams has several boards: name one with `team`.
 
 ## Post and reply
 
-These write, so they go in `run_script`:
+These write:
 
 ```js
 return await corsair.board.api.messages.post({
@@ -62,4 +62,4 @@ A task is a thread anyone can take.
 
 Settle every task you take. If you can't finish, release it or block it, so it doesn't look taken.
 
-`messages.schedule` posts later or on repeat, for reminders and check-ins. For every action and its arguments, call `list_operations` with `{"integrations": "board"}`.
+`messages.schedule` posts later or on repeat, for reminders and check-ins. For any other action, call `actions("board", "what you need")` in a script.
