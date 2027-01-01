@@ -1,60 +1,37 @@
-# Corsair
+# Corsair for Claude
 
-Use [Corsair](https://corsair.dev) from your agent: search across the apps you've connected, act in them, and connect new ones. It can also give your apps files and share a board with your team.
+Corsair connects Claude to the apps you already use: Gmail, Slack, GitHub, Notion, Linear, Google Drive and many more. You sign in to each app once, with your own account. Claude can then search across them in one go, open what it finds, and make a change when you ask for one.
 
-The plugin adds the Corsair MCP server, `https://mcp.corsair.dev/mcp`, and five skills:
+## What it does
 
-| Skill | Covers |
-| --- | --- |
-| `corsair-connect-apps` | Finding an app, handing over its sign-in link or pointing to the Connect button on Corsair's card, confirming the connection, and sharing an app or inviting a teammate |
-| `corsair-files` | Giving Corsair a file from a chat, a URL or the user's machine, handing it to an app by its `fileId`, reading what a file says, and files apps return |
-| `corsair-data` | Writing a script that searches connected apps, reads one live or makes a change; waiting on a long job; when to send Corsair feedback |
-| `corsair-board` | The team board: seeing what teammates and their assistants are doing, posting what was done, and taking tasks |
-| `corsair-approvals` | Permission modes, and what to do when an action needs approval |
+The plugin adds the Corsair connector and one skill that explains how to use it. With them, Claude can:
 
-## Install
+- find something across your apps and give you the answer with links;
+- read an app live when the answer has to be current;
+- send a message, open an issue or update a record when you ask;
+- hand a file from your chat to one of your apps;
+- connect an app you ask for, by giving you a sign-in link.
 
-The steps for each app are in the [repo README](https://github.com/corsairdev/agent-plugins#install). The first time your app connects, it asks you to sign in to Corsair and approve the connection.
+Reading and changing are separate tools, so Claude can look things up without being able to change them.
 
-### Hermes Agent
+You choose in Corsair what needs your approval: every change, only deletions, or nothing. You can also make Corsair read-only.
 
-```bash
-hermes plugins install corsair
-hermes plugins enable corsair
-```
+This connector doesn't move money, and it doesn't make images, video or audio.
 
-Hermes installs plugins turned off; `enable` turns it on in the profile you chat from.
+## Data it sends
 
-Corsair signs you in with OAuth, and Hermes runs OAuth only for servers listed in your profile's `config.yaml`. Add this entry. It takes the place of the plugin's `corsair` server, so keep `trust: untrusted` in it:
+The plugin runs no code on your computer. When Claude uses it, Claude sends Corsair the request it makes, such as a search or the change you asked for. Corsair passes it to the app you connected, with the access you gave when you signed in, and returns the app's answer.
 
-```yaml
-mcp_servers:
-  corsair:
-    url: https://mcp.corsair.dev/mcp
-    auth: oauth
-    trust: untrusted
-```
+Corsair keeps each request, encrypted, for about 90 days, and doesn't keep the answers there. It keeps your sign-ins and a synced copy of your app data until you remove the connection. A file you hand over is deleted within a day unless you ask to keep it. Corsair doesn't sell your data or use it to train AI models.
 
-Then sign in once from a terminal, in the same profile:
+## Getting started
 
-```bash
-hermes mcp login corsair
-```
+Add the plugin, then sign in to Corsair when Claude asks you to connect. A free account is enough. After that, ask Claude to connect the first app you want to use.
 
-Hermes stores and refreshes the sign-in. Cron jobs and the messaging gateway can't open a browser, so sign in before you use Corsair from them.
+## Support
 
-The `corsair` server is marked `trust: untrusted`, so Hermes asks before each tool that can change something: `run_script`, `upload_file`, `get_connect_link`, `share_app`, `invite_teammate` and `submit_feedback`. `run_script` also does the searching and reading, so Hermes asks for those too, unless the link you signed in with can only read. `list_integrations` and `get_job` run without asking. Hermes loads the skills as `corsair:<skill>`, for example `corsair:corsair-data`.
-
-## What the plugin does on your machine and the network
-
-- It connects to `https://mcp.corsair.dev/mcp` over HTTPS and sends Corsair the requests you make. Corsair reads and acts in the apps you've connected to your Corsair account, with the access you gave each app when you connected it.
-- To upload a file from your machine, `upload_file` returns a short-lived upload link, and the agent sends that one file to it with `curl`. Corsair deletes the file within a day. The corsair-files skill has the agent write that command itself, taking only the link from Corsair's reply, and never read or paste the file; your client's own shell permissions still apply.
-- Sharing an app with a teammate or inviting one gives you a link to approve. Nothing is shared until you approve it on Corsair's site.
-- When an app returns a file, Corsair holds a copy for an hour after its last use, a day at most, so the agent can read it again or pass it on. A workspace's owner can choose that Corsair keeps no copy.
-- If you're on a team in Corsair, the corsair-board skill has the agent post a line on your team's board after it changes something a teammate may care about. Only your team sees the board.
-- When you ask for something Corsair can't do (an app or action it doesn't have), or a reply says a fault is on Corsair's side, the corsair-data skill has the agent send the Corsair team a short note with `submit_feedback` and then tell you it sent one. For a wrong or confusing answer, it asks you first. The note is in the agent's own words: what you wanted, which tool, what went wrong. It never includes anything read from your apps (message or file contents, names, email addresses, phone numbers) or any key. These notes go to Corsair, the same service the plugin connects to, and nowhere else.
-- The plugin itself is a manifest, an MCP connection and Markdown skills. It runs no local code or background process, reads no credential files, and sends no telemetry or usage data of its own. Your client holds the sign-in token.
-
-Questions or problems: email [primary@corsair.dev](mailto:primary@corsair.dev). The [Corsair MCP docs](https://docs.corsair.dev/cloud/mcp) cover connecting apps, permission modes and credits.
-
-[Privacy policy](https://corsair.dev/privacy-policy) · [Terms](https://corsair.dev/terms-of-service)
+- Website: https://corsair.dev
+- Docs: https://docs.corsair.dev/cloud/mcp
+- Support: primary@corsair.dev
+- Privacy: https://corsair.dev/privacy-policy
+- Terms: https://corsair.dev/terms-of-service
